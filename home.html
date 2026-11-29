@@ -1,0 +1,1481 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saandeepani Vidya Kendram</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --gold:#e8bd62;
+  --blue:#55baff;
+  --dark:#061326;
+  --panel:#102744;
+  --white:#f4f7ff;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body {
+  background:var(--dark);
+  color:var(--white);
+  font-family:'Outfit',sans-serif;
+  min-height:100vh;
+  overflow:hidden;
+}
+
+button,input,textarea,select {
+  font-family:inherit;
+}
+
+button,a {
+  -webkit-tap-highlight-color:transparent;
+}
+
+button {
+  cursor:pointer;
+}
+
+/* HEADER */
+
+header {
+  height:75px;
+  width:100%;
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:100;
+  background:rgba(3,12,26,.96);
+  border-bottom:1px solid #b58b3d;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 5%;
+  gap:15px;
+}
+
+.logo {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(17px,3vw,27px);
+  font-weight:700;
+  color:var(--gold);
+}
+
+.header-tag {
+  color:#8dcaff;
+  font-size:11px;
+  letter-spacing:2px;
+}
+
+/* MAIN VIEW SYSTEM */
+
+#app {
+  position:fixed;
+  inset:75px 0 0;
+  overflow:hidden;
+}
+
+.view {
+  position:absolute;
+  inset:0;
+  padding:30px 5% 35px;
+  overflow-y:auto;
+  overflow-x:hidden;
+  opacity:0;
+  visibility:hidden;
+  transform:scale(.92) rotateX(5deg);
+  transition:opacity .45s ease,transform .55s ease,visibility .45s;
+  background:
+    radial-gradient(circle at 50% 0%,#153b60,transparent 55%),
+    #071426;
+}
+
+.view.active {
+  opacity:1;
+  visibility:visible;
+  transform:scale(1) rotateX(0);
+  z-index:2;
+}
+
+.view::-webkit-scrollbar {
+  width:5px;
+}
+.view::-webkit-scrollbar-thumb {
+  background:var(--gold);
+  border-radius:10px;
+}
+
+/* TITLES */
+
+.page-heading {
+  text-align:center;
+  margin:20px auto 35px;
+}
+
+.page-heading h1 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(34px,5vw,55px);
+  color:var(--gold);
+}
+
+.page-heading p {
+  color:#b9d2ec;
+  margin-top:10px;
+  line-height:1.7;
+}
+
+.divider {
+  width:90px;
+  height:3px;
+  background:linear-gradient(90deg,var(--gold),var(--blue));
+  margin:15px auto;
+  box-shadow:0 0 12px var(--gold);
+}
+
+/* BACK BUTTON */
+
+.back-btn {
+  padding:11px 22px;
+  color:var(--gold);
+  background:#102744;
+  border:1px solid var(--gold);
+  border-radius:30px;
+  font-weight:600;
+  margin-bottom:20px;
+  transition:.3s;
+}
+
+.back-btn:hover {
+  background:var(--gold);
+  color:#061326;
+  box-shadow:0 0 20px #e8bd62;
+}
+
+/* HOME DASHBOARD */
+
+.home-view {
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+.hero {
+  text-align:center;
+  max-width:900px;
+  margin:0 auto 30px;
+}
+
+.hero small {
+  color:var(--blue);
+  letter-spacing:5px;
+  font-size:12px;
+}
+
+.hero h1 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(35px,6vw,70px);
+  margin:12px 0;
+  background:linear-gradient(120deg,#fff1bb,#e8bd62,#fff,#5bbcff);
+  background-clip:text;
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+.hero p {
+  color:#c5d9ee;
+  line-height:1.7;
+  font-size:15px;
+}
+
+.dashboard {
+  width:100%;
+  max-width:1100px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:14px;
+}
+
+.dashboard-card {
+  min-height:105px;
+  background:linear-gradient(145deg,#173a5d,#0a1b30);
+  border:1px solid rgba(232,189,98,.5);
+  border-radius:15px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:8px;
+  color:var(--gold);
+  font-size:16px;
+  font-weight:600;
+  transition:.35s;
+}
+
+.dashboard-card span {
+  font-size:27px;
+}
+
+.dashboard-card:hover {
+  transform:translateY(-5px) scale(1.02);
+  border-color:#ffe4a0;
+  box-shadow:0 0 22px #d9a83f66;
+}
+
+/* CONTENT CARDS */
+
+.card-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:18px;
+  max-width:1100px;
+  margin:auto;
+}
+
+.card {
+  padding:25px;
+  background:linear-gradient(145deg,#153453,#0a1b30);
+  border:1px solid rgba(232,189,98,.4);
+  border-radius:17px;
+  transition:.3s;
+}
+
+.card:hover {
+  transform:translateY(-5px);
+  border-color:var(--gold);
+  box-shadow:0 0 20px #e8bd6230;
+}
+
+.card .emoji {
+  font-size:35px;
+  margin-bottom:15px;
+}
+
+.card h3 {
+  color:var(--gold);
+  margin-bottom:10px;
+  font-size:19px;
+}
+
+.card p {
+  color:#c6d8ed;
+  font-size:14px;
+  line-height:1.8;
+}
+
+.action-btn {
+  padding:11px 19px;
+  background:linear-gradient(120deg,#d4a33d,#ffe6a0);
+  border:0;
+  border-radius:25px;
+  color:#071426;
+  font-weight:800;
+  margin-top:16px;
+}
+
+/* GENERAL TEXT */
+
+.info-text {
+  max-width:850px;
+  margin:15px auto;
+  text-align:center;
+  color:#d2e2f5;
+  line-height:2;
+  font-size:17px;
+}
+
+/* PROGRAM QUIZ */
+
+.quiz-box {
+  max-width:700px;
+  margin:15px auto;
+  padding:30px;
+  background:linear-gradient(145deg,#153453,#08192c);
+  border:1px solid var(--gold);
+  border-radius:20px;
+  box-shadow:0 0 25px #d6ad5430;
+}
+
+.quiz-progress {
+  color:var(--blue);
+  text-align:center;
+  margin-bottom:20px;
+  letter-spacing:2px;
+  font-size:13px;
+}
+
+.progress-track {
+  width:100%;
+  height:6px;
+  background:#203a54;
+  border-radius:10px;
+  margin-bottom:25px;
+  overflow:hidden;
+}
+
+.progress-fill {
+  height:100%;
+  background:linear-gradient(90deg,var(--gold),var(--blue));
+  width:0;
+  transition:.3s;
+}
+
+.question {
+  font-size:clamp(23px,4vw,32px);
+  text-align:center;
+  color:var(--white);
+  margin-bottom:25px;
+}
+
+.answers {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+.answer-btn {
+  background:#153655;
+  color:white;
+  border:1px solid #47749a;
+  padding:16px 10px;
+  border-radius:12px;
+  font-size:17px;
+  transition:.2s;
+}
+
+.answer-btn:hover:not(:disabled) {
+  border-color:var(--gold);
+  background:#214c70;
+}
+
+.answer-btn:disabled {
+  cursor:default;
+  opacity:.8;
+}
+
+.answer-btn.correct {
+  background:#145c43;
+  border-color:#5be2a5;
+}
+
+.answer-btn.wrong {
+  background:#67313b;
+  border-color:#ff8585;
+}
+
+.quiz-feedback {
+  text-align:center;
+  min-height:30px;
+  margin-top:18px;
+  color:var(--gold);
+}
+
+.quiz-next {
+  display:block;
+  margin:20px auto 0;
+  padding:13px 30px;
+  border:0;
+  border-radius:30px;
+  background:var(--gold);
+  color:#061326;
+  font-weight:800;
+}
+
+.quiz-result {
+  text-align:center;
+}
+
+.quiz-result h2 {
+  color:var(--gold);
+  font-size:35px;
+  margin-bottom:15px;
+}
+
+.quiz-result p {
+  color:#d6e6f7;
+  line-height:1.8;
+}
+
+/* CONTACT FORM */
+
+.contact-form {
+  max-width:750px;
+  margin:auto;
+  padding:25px;
+  background:#102744;
+  border:1px solid #b58b3d;
+  border-radius:18px;
+}
+
+.form-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+}
+
+.field {
+  margin-bottom:15px;
+}
+
+.field label {
+  display:block;
+  color:var(--gold);
+  font-size:13px;
+  margin-bottom:7px;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width:100%;
+  padding:13px;
+  border:1px solid #355878;
+  background:#071426;
+  color:white;
+  border-radius:9px;
+  outline:none;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color:var(--gold);
+}
+
+.field textarea {
+  min-height:100px;
+  resize:vertical;
+}
+
+.form-submit {
+  width:100%;
+  padding:14px;
+  border:0;
+  border-radius:9px;
+  background:linear-gradient(120deg,#d6a43e,#ffe6a0);
+  font-weight:800;
+}
+
+/* GALLERY */
+
+.gallery-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:18px;
+  max-width:1100px;
+  margin:auto;
+}
+
+.gallery-item {
+  overflow:hidden;
+  border:1px solid var(--gold);
+  border-radius:15px;
+  background:#102744;
+}
+
+.gallery-item img {
+  width:100%;
+  height:170px;
+  object-fit:cover;
+  display:block;
+}
+
+.gallery-item h3 {
+  color:var(--gold);
+  padding:14px;
+  font-size:17px;
+}
+
+/* PAYMENT */
+
+.payment-box {
+  max-width:500px;
+  padding:30px;
+  text-align:center;
+  margin:20px auto;
+  background:#102744;
+  border:1px solid var(--gold);
+  border-radius:20px;
+}
+
+.qr-placeholder {
+  width:210px;
+  height:210px;
+  margin:20px auto;
+  background:#fff;
+  color:#17263a;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:15px;
+  border:5px solid var(--gold);
+  border-radius:8px;
+  font-weight:700;
+  text-align:center;
+}
+
+.payment-box p {
+  line-height:1.8;
+  color:#d4e3f4;
+}
+
+/* SOCIAL */
+
+.social-links {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:12px;
+  max-width:850px;
+  margin:30px auto;
+}
+
+.social-links a {
+  padding:13px 20px;
+  border:1px solid var(--gold);
+  color:var(--gold);
+  border-radius:30px;
+  transition:.3s;
+}
+
+.social-links a:hover {
+  background:var(--gold);
+  color:#071426;
+}
+
+/* FOOTER */
+
+.footer {
+  text-align:center;
+  padding:30px 15px;
+  color:#91abc6;
+  line-height:2;
+}
+
+.footer strong {
+  color:var(--gold);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:750px) {
+  .dashboard {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+
+  .dashboard-card {
+    min-height:90px;
+    font-size:14px;
+  }
+
+  .header-tag {
+    display:none;
+  }
+
+  .view {
+    padding:22px 17px 35px;
+  }
+
+  .form-grid {
+    grid-template-columns:1fr;
+  }
+}
+
+@media(max-height:750px) {
+  .home-view {
+    justify-content:flex-start;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Saandeepani Vidya Kendram</div>
+  <div class="header-tag">LEARN • GROW • EXCEL</div>
+</header>
+
+<div id="app">
+
+<!-- HOME DASHBOARD -->
+
+<main class="view active home-view" id="home">
+
+  <div class="hero">
+    <small>WELCOME TO OUR WORLD</small>
+    <h1>Saandeepani Vidya Kendram</h1>
+    <p>
+      Empowering young minds through innovative learning,
+      holistic development and value-based education.
+    </p>
+  </div>
+
+  <div class="dashboard">
+
+    <button class="dashboard-card" onclick="openPage('about')">
+      <span>🏫</span>About Us
+    </button>
+
+    <button class="dashboard-card" onclick="openPage('programs')">
+      <span>🧠</span>Programs
+    </button>
+
+    <button class="dashboard-card" onclick="openPage('events')">
+      <span>🏆</span>Competitions & Events
+    </button>
+
+    <button class="dashboard-card" onclick="openPage('achievements')">
+      <span>🌟</span>Achievements
+    </button>
+
+    <button class="dashboard-card" onclick="openPage('gallery')">
+      <span>📸</span>Gallery
+    </button>
+
+    <button class="dashboard-card" onclick="openPage('blog')">
+      <span>📖</span>Blog
+    </button>
+
+    <button class="dashboard-card" onclick="openPage('contact')">
+      <span>📞</span>Contact
+    </button>
+
+    <button class="dashboard-card" onclick="openPage('payments')">
+      <span>💳</span>Payments
+    </button>
+
+    <button class="dashboard-card" onclick="openPage('social')">
+      <span>🌐</span>Connect With Us
+    </button>
+
+  </div>
+
+  <div class="footer">
+    <strong>Saandeepani Vidya Kendram</strong><br>
+    LEARN • GROW • EXCEL
+  </div>
+
+</main>
+
+
+<!-- ABOUT US -->
+
+<section class="view" id="about">
+
+  <button class="back-btn" onclick="goBack()">← Back</button>
+
+  <div class="page-heading">
+    <h1>About Us</h1>
+    <div class="divider"></div>
+    <p>Discover our vision and mission</p>
+  </div>
+
+  <p class="info-text">
+    Saandeepani Vidya Kendram is committed to nurturing
+    young minds through innovative learning methodologies,
+    personalized guidance, and value-based education.
+    Our mission is to help every child discover and develop
+    their unique potential.
+  </p>
+
+</section>
+
+
+<!-- PROGRAMS -->
+
+<section class="view" id="programs">
+
+  <button class="back-btn" onclick="goBack()">← Back</button>
+
+  <div class="page-heading">
+    <h1>Programs & Services</h1>
+    <div class="divider"></div>
+    <p>Select a program to begin an interactive activity!</p>
+  </div>
+
+  <div class="card-grid" id="programCards"></div>
+
+</section>
+
+
+<!-- QUIZ PAGE -->
+
+<section class="view" id="quiz">
+
+  <button class="back-btn" onclick="goBack()">← Back to Programs</button>
+
+  <div class="page-heading">
+    <h1 id="quizTitle">Interactive Activity</h1>
+    <div class="divider"></div>
+    <p>Learn, practise and discover!</p>
+  </div>
+
+  <div class="quiz-box" id="quizBox"></div>
+
+</section>
+
+
+<!-- EVENTS -->
+
+<section class="view" id="events">
+
+  <button class="back-btn" onclick="goBack()">← Back</button>
+
+  <div class="page-heading">
+    <h1>Competitions & Events</h1>
+    <div class="divider"></div>
+    <p>Learning beyond the classroom</p>
+  </div>
+
+  <div class="card-grid">
+
+    <div class="card">
+      <div class="emoji">🏆</div>
+      <h3>Competitions</h3>
+      <p>Opportunities to showcase talents and celebrate achievements.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🎨</div>
+      <h3>Workshops</h3>
+      <p>Interactive workshops and educational activities.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">☀️</div>
+      <h3>Summer Camps</h3>
+      <p>Creative and enriching holiday experiences.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">💡</div>
+      <h3>Awareness Programs</h3>
+      <p>Learning experiences that inspire students and families.</p>
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- ACHIEVEMENTS -->
+
+<section class="view" id="achievements">
+
+  <button class="back-btn" onclick="goBack()">← Back</button>
+
+  <div class="page-heading">
+    <h1>Achievements</h1>
+    <div class="divider"></div>
+    <p>Every achievement tells a story of growth.</p>
+  </div>
+
+  <p class="info-text">
+    Celebrate the success of our students through academic
+    accomplishments, competition victories, special recognitions,
+    certifications, and inspiring growth stories that reflect
+    our commitment to excellence.
+  </p>
+
+</section>
+
+
+<!-- GALLERY -->
+
+<section class="view" id="gallery">
+
+  <button class="back-btn" onclick="goBack()">← Back</button>
+
+  <div class="page-heading">
+    <h1>Our Gallery</h1>
+    <div class="divider"></div>
+    <p>Memories, moments and milestones</p>
+  </div>
+
+  <div class="gallery-grid">
+
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=800" alt="Classroom learning">
+      <h3>Our Classes</h3>
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=800" alt="Celebration">
+      <h3>Celebrations</h3>
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1529390079861-591de354faf5?w=800" alt="Competition">
+      <h3>Competitions</h3>
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800" alt="Workshop">
+      <h3>Workshops</h3>
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=800" alt="Guidance session">
+      <h3>Counselling</h3>
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=800" alt="Student activities">
+      <h3>Special Events</h3>
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- BLOG -->
+
+<section class="view" id="blog">
+
+  <button class="back-btn" onclick="goBack()">← Back</button>
+
+  <div class="page-heading">
+    <h1>Our Blog</h1>
+    <div class="divider"></div>
+    <p>Knowledge that inspires growth</p>
+  </div>
+
+  <div class="card-grid">
+
+    <div class="card">
+      <div class="emoji">🧮</div>
+      <h3>Abacus</h3>
+      <p>Explore Abacus learning and mathematical development.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">📐</div>
+      <h3>Vedic Mathematics</h3>
+      <p>Discover interesting mathematical methods.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🧠</div>
+      <h3>Brain Development</h3>
+      <p>Explore learning habits and brain development.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">👨‍👩‍👧</div>
+      <h3>Parenting</h3>
+      <p>Ideas to support children's educational journeys.</p>
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- CONTACT FORM -->
+
+<section class="view" id="contact">
+
+  <button class="back-btn" onclick="goBack()">← Back</button>
+
+  <div class="page-heading">
+    <h1>Contact Us</h1>
+    <div class="divider"></div>
+    <p>Parent and student enquiry form</p>
+  </div>
+
+  <form class="contact-form" id="contactForm">
+
+    <h3 style="color:#e8bd62;margin-bottom:20px">
+      Parent Details
+    </h3>
+
+    <div class="form-grid">
+
+      <div class="field">
+        <label>Parent Name *</label>
+        <input name="parentName" type="text" placeholder="Enter parent name" required>
+      </div>
+
+      <div class="field">
+        <label>Parent Mobile Number *</label>
+        <input name="parentPhone" type="tel" placeholder="Enter mobile number" required>
+      </div>
+
+      <div class="field">
+        <label>Parent Email *</label>
+        <input name="parentEmail" type="email" placeholder="Enter email" required>
+      </div>
+
+      <div class="field">
+        <label>Alternative Contact Number</label>
+        <input name="alternatePhone" type="tel" placeholder="Optional">
+      </div>
+
+    </div>
+
+    <hr style="border-color:#355878;margin:20px 0">
+
+    <h3 style="color:#e8bd62;margin-bottom:20px">
+      Student Details
+    </h3>
+
+    <div class="form-grid">
+
+      <div class="field">
+        <label>Student Name *</label>
+        <input name="studentName" type="text" placeholder="Enter student name" required>
+      </div>
+
+      <div class="field">
+        <label>Student Age</label>
+        <input name="studentAge" type="number" min="3" max="100" placeholder="Age">
+      </div>
+
+      <div class="field">
+        <label>Current Class *</label>
+        <select name="studentClass" required>
+          <option value="">Select class</option>
+          <option>Pre-KG</option>
+          <option>LKG</option>
+          <option>UKG</option>
+          <option>Class 1</option>
+          <option>Class 2</option>
+          <option>Class 3</option>
+          <option>Class 4</option>
+          <option>Class 5</option>
+          <option>Class 6</option>
+          <option>Class 7</option>
+          <option>Class 8</option>
+          <option>Class 9</option>
+          <option>Class 10</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>School Name</label>
+        <input name="schoolName" type="text" placeholder="Enter school name">
+      </div>
+
+    </div>
+
+    <hr style="border-color:#355878;margin:20px 0">
+
+    <h3 style="color:#e8bd62;margin-bottom:20px">
+      Enquiry Details
+    </h3>
+
+    <div class="field">
+      <label>Interested Program *</label>
+      <select name="program" required>
+        <option value="">Select program</option>
+        <option>Abacus Training</option>
+        <option>Vedic Mathematics</option>
+        <option>Memory Enhancement</option>
+        <option>Brain Development</option>
+        <option>Personality Development</option>
+        <option>DMIT Assessment</option>
+        <option>Educational Counselling</option>
+        <option>Parent Guidance</option>
+        <option>Career Counselling</option>
+        <option>Competition</option>
+        <option>Other</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>Your Message</label>
+      <textarea name="message" placeholder="Tell us how we can help"></textarea>
+    </div>
+
+    <div class="field">
+      <label style="color:#cbdced;font-size:13px">
+        <input type="checkbox" required style="width:auto">
+        I agree to be contacted regarding this enquiry.
+      </label>
+    </div>
+
+    <button class="form-submit" type="submit">
+      SUBMIT ENQUIRY
+    </button>
+
+    <p id="contactMessage" style="color:#e8bd62;text-align:center;margin-top:15px"></p>
+
+  </form>
+
+</section>
+
+
+<!-- PAYMENT: UPI + QR ONLY -->
+
+<section class="view" id="payments">
+
+  <button class="back-btn" onclick="goBack()">← Back</button>
+
+  <div class="page-heading">
+    <h1>Online Fee Payment</h1>
+    <div class="divider"></div>
+    <p>UPI and QR code payment options</p>
+  </div>
+
+  <div class="payment-box">
+
+    <h2 style="color:#e8bd62">UPI Payment</h2>
+
+    <p style="margin-top:15px">
+      Pay your course fees using your UPI application.
+    </p>
+
+    <div class="field" style="margin-top:20px">
+      <label>UPI ID</label>
+      <input id="upiId" value="YOUR-UPI-ID@BANK" readonly>
+    </div>
+
+    <button class="action-btn" onclick="copyUPI()">
+      COPY UPI ID
+    </button>
+
+    <h3 style="color:#e8bd62;margin-top:30px">
+      SCAN & PAY
+    </h3>
+
+    <div class="qr-placeholder">
+      ADD YOUR OFFICIAL<br>UPI QR IMAGE HERE
+    </div>
+
+    <p>
+      Replace this placeholder with your official payment QR code.
+    </p>
+
+  </div>
+
+</section>
+
+
+<!-- CONNECT WITH US -->
+
+<section class="view" id="social">
+
+  <button class="back-btn" onclick="goBack()">← Back</button>
+
+  <div class="page-heading">
+    <h1>Connect With Us</h1>
+    <div class="divider"></div>
+    <p>Follow our journey and stay updated</p>
+  </div>
+
+  <div class="social-links">
+    <a href="#" onclick="comingSoon(event)">Instagram</a>
+    <a href="#" onclick="comingSoon(event)">Facebook</a>
+    <a href="#" onclick="comingSoon(event)">YouTube</a>
+    <a href="#" onclick="comingSoon(event)">LinkedIn</a>
+    <a href="#" onclick="comingSoon(event)">WhatsApp Business</a>
+    <a href="#" onclick="comingSoon(event)">Google Reviews</a>
+  </div>
+
+</section>
+
+</div>
+
+
+<script>
+
+/* ==================================
+   PAGE TRANSITION SYSTEM
+================================== */
+
+let currentPage = "home";
+let previousPage = "home";
+
+function openPage(page) {
+
+  const current = document.querySelector(".view.active");
+
+  if(current) {
+    previousPage = currentPage;
+    current.classList.remove("active");
+  }
+
+  const next = document.getElementById(page);
+
+  if(!next) return;
+
+  currentPage = page;
+
+  setTimeout(() => {
+    next.classList.add("active");
+  }, 50);
+
+  const active = document.getElementById(page);
+  if(active) active.scrollTop = 0;
+}
+
+function goBack() {
+  if(currentPage === "quiz") {
+    openPage("programs");
+  } else {
+    openPage("home");
+  }
+}
+
+
+/* ==================================
+   PROGRAM QUESTION BANK
+   Each program has 5 questions.
+================================== */
+
+const programs = {
+
+  "Abacus Training": {
+    icon:"🧮",
+    description:"Practise basic arithmetic and number skills.",
+    questions:[
+      ["1 + 2 = ?",["2","3","4","5"],1],
+      ["5 + 3 = ?",["7","8","9","10"],1],
+      ["9 - 4 = ?",["3","4","5","6"],2],
+      ["6 + 6 = ?",["10","11","12","13"],2],
+      ["10 - 3 = ?",["5","6","7","8"],2]
+    ]
+  },
+
+  "Vedic Mathematics": {
+    icon:"📐",
+    description:"Explore quick mathematical calculations.",
+    questions:[
+      ["15 + 25 = ?",["30","35","40","45"],2],
+      ["12 × 5 = ?",["50","55","60","65"],2],
+      ["100 - 37 = ?",["53","63","73","83"],1],
+      ["25 × 4 = ?",["75","90","100","125"],2],
+      ["45 + 55 = ?",["90","95","100","110"],2]
+    ]
+  },
+
+  "Memory Enhancement": {
+    icon:"🧠",
+    description:"Try memory and observation challenges.",
+    questions:[
+      ["Remember: RED, BLUE, GREEN. What was the second colour?",["Red","Blue","Green","Yellow"],1],
+      ["Which number comes next: 2, 4, 6, ?",["7","8","9","10"],1],
+      ["Which word was in this list: Apple, Mango, Banana?",["Orange","Mango","Grapes","Pear"],1],
+      ["How many days are there in one week?",["5","6","7","8"],2],
+      ["Which is the first letter of ELEPHANT?",["A","E","L","P"],1]
+    ]
+  },
+
+  "Brain Development": {
+    icon:"💡",
+    description:"Try logic, patterns and reasoning.",
+    questions:[
+      ["What comes next: 2, 4, 6, 8, ?",["9","10","11","12"],1],
+      ["Which is different?",["Circle","Square","Triangle","Apple"],3],
+      ["If today is Monday, what day is tomorrow?",["Sunday","Tuesday","Wednesday","Friday"],1],
+      ["Which number is largest?",["12","21","19","15"],1],
+      ["How many sides does a triangle have?",["2","3","4","5"],1]
+    ]
+  },
+
+  "Personality Development": {
+    icon:"🌟",
+    description:"Learn about communication and positive habits.",
+    questions:[
+      ["What is a good way to greet someone?",["Ignore them","Say hello politely","Shout","Walk away"],1],
+      ["When a friend is speaking, you should...",["Interrupt","Listen carefully","Laugh","Ignore"],1],
+      ["Teamwork means...",["Working together","Working alone","Arguing","Giving up"],0],
+      ["When you make a mistake, you should...",["Learn from it","Blame others","Hide it","Stop trying"],0],
+      ["A good leader should...",["Encourage others","Ignore others","Never listen","Be unfair"],0]
+    ]
+  },
+
+  "DMIT Assessments": {
+    icon:"📊",
+    description:"Explore general learning and self-awareness concepts.",
+    questions:[
+      ["Everyone can have different ways of learning. True or false?",["True","False","Neither","Not sure"],0],
+      ["Which helps us understand our interests?",["Reflection","Guessing","Ignoring","Copying"],0],
+      ["A learning assessment should be used as...",["One source of information","A fixed prediction","A final judgement","A guarantee"],0],
+      ["Can skills improve with practice?",["Yes","No","Never","Only once"],0],
+      ["Who should discuss assessment results with families?",["A qualified professional","A random person","No one","A classmate"],0]
+    ]
+  },
+
+  "Educational Counselling": {
+    icon:"🎓",
+    description:"Explore study habits and learning choices.",
+    questions:[
+      ["What helps organise study time?",["A timetable","No planning","Distractions","Guessing"],0],
+      ["If a lesson is difficult, what can you do?",["Ask for help","Give up","Avoid it","Hide it"],0],
+      ["Which is a useful study habit?",["Regular revision","Last-minute guessing","Skipping practice","Never asking questions"],0],
+      ["What helps set learning goals?",["A clear plan","No direction","Copying others","Ignoring progress"],0],
+      ["Who can support learning?",["Teachers and parents","Nobody","Only friends","No one"],0]
+    ]
+  },
+
+  "Parent Guidance": {
+    icon:"👨‍👩‍👧",
+    description:"Explore supportive communication and learning habits.",
+    questions:[
+      ["What helps children communicate?",["Listening patiently","Always interrupting","Ignoring","Shouting"],0],
+      ["A useful way to support learning is...",["Encouragement","Constant comparison","Discouragement","Ignoring effort"],0],
+      ["What helps build a routine?",["Consistent schedules","Random timings","No breaks","No planning"],0],
+      ["Children benefit from...",["Supportive feedback","Unfair criticism","No guidance","Constant pressure"],0],
+      ["Good parent-teacher communication is...",["Helpful","Unnecessary","Harmful","Impossible"],0]
+    ]
+  },
+
+  "Career Counselling": {
+    icon:"🚀",
+    description:"Explore interests, skills and future pathways.",
+    questions:[
+      ["A good career choice considers...",["Interests and skills","Only popularity","Only friends","Random guessing"],0],
+      ["What helps explore careers?",["Research","Avoiding information","Guessing","Copying"],0],
+      ["Can career interests change over time?",["Yes","Never","Impossible","Only once"],0],
+      ["Which helps prepare for a career?",["Learning new skills","Avoiding practice","Ignoring goals","Giving up"],0],
+      ["Who can help explore career options?",["A career counsellor","Nobody","A random stranger","No one"],0]
+    ]
+  }
+
+};
+
+
+/* ==================================
+   CREATE PROGRAM CARDS
+================================== */
+
+const programContainer = document.getElementById("programCards");
+
+Object.entries(programs).forEach(([name,data]) => {
+
+  const card = document.createElement("div");
+  card.className = "card";
+
+  const icon = document.createElement("div");
+  icon.className = "emoji";
+  icon.textContent = data.icon;
+
+  const title = document.createElement("h3");
+  title.textContent = name;
+
+  const description = document.createElement("p");
+  description.textContent = data.description;
+
+  const button = document.createElement("button");
+  button.className = "action-btn";
+  button.textContent = "START ACTIVITY →";
+  button.addEventListener("click", () => startQuiz(name));
+
+  card.append(icon,title,description,button);
+  programContainer.appendChild(card);
+
+});
+
+
+/* ==================================
+   QUIZ ENGINE
+================================== */
+
+let activeProgram = "";
+let questionIndex = 0;
+let score = 0;
+let answered = false;
+
+function startQuiz(name) {
+
+  activeProgram = name;
+  questionIndex = 0;
+  score = 0;
+
+  document.getElementById("quizTitle").textContent = name;
+
+  openPage("quiz");
+  showQuestion();
+}
+
+function showQuestion() {
+
+  const data = programs[activeProgram];
+  const q = data.questions[questionIndex];
+
+  answered = false;
+
+  const box = document.getElementById("quizBox");
+
+  box.innerHTML = "";
+
+  const progressText = document.createElement("div");
+  progressText.className = "quiz-progress";
+  progressText.textContent =
+    `QUESTION ${questionIndex + 1} OF 5`;
+
+  const track = document.createElement("div");
+  track.className = "progress-track";
+
+  const fill = document.createElement("div");
+  fill.className = "progress-fill";
+  fill.style.width = `${questionIndex / 5 * 100}%`;
+
+  track.appendChild(fill);
+
+  const question = document.createElement("h2");
+  question.className = "question";
+  question.textContent = q[0];
+
+  const answers = document.createElement("div");
+  answers.className = "answers";
+
+  q[1].forEach((option,index) => {
+
+    const btn = document.createElement("button");
+    btn.className = "answer-btn";
+    btn.textContent = option;
+
+    btn.addEventListener("click", () => {
+      checkAnswer(index,btn);
+    });
+
+    answers.appendChild(btn);
+
+  });
+
+  const feedback = document.createElement("div");
+  feedback.className = "quiz-feedback";
+  feedback.id = "quizFeedback";
+
+  box.append(progressText,track,question,answers,feedback);
+}
+
+function checkAnswer(selected,button) {
+
+  if(answered) return;
+
+  answered = true;
+
+  const q = programs[activeProgram].questions[questionIndex];
+  const correct = q[2];
+
+  const buttons = document.querySelectorAll(".answer-btn");
+
+  buttons.forEach((btn,index) => {
+    btn.disabled = true;
+
+    if(index === correct) {
+      btn.classList.add("correct");
+    }
+  });
+
+  if(selected === correct) {
+    score++;
+    document.getElementById("quizFeedback").textContent =
+      "✓ Excellent! Correct answer.";
+  } else {
+    button.classList.add("wrong");
+    document.getElementById("quizFeedback").textContent =
+      "Good try! The correct answer is " + q[1][correct] + ".";
+  }
+
+  const next = document.createElement("button");
+  next.className = "quiz-next";
+  next.textContent =
+    questionIndex === 4 ? "VIEW RESULT" : "NEXT QUESTION →";
+
+  next.addEventListener("click", () => {
+
+    questionIndex++;
+
+    if(questionIndex < 5) {
+      showQuestion();
+    } else {
+      showResult();
+    }
+
+  });
+
+  document.getElementById("quizBox").appendChild(next);
+}
+
+function showResult() {
+
+  const box = document.getElementById("quizBox");
+
+  box.innerHTML = `
+    <div class="quiz-result">
+      <div style="font-size:55px">🏆</div>
+      <h2>Activity Completed!</h2>
+      <p>You completed the ${activeProgram} activity.</p>
+      <h2 style="margin:20px 0">${score} / 5</h2>
+      <p>Correct answers</p>
+      <p style="margin-top:15px">
+        ${score === 5 ? "Excellent work!" :
+          score >= 3 ? "Good effort! Keep practising!" :
+          "Keep learning and try again!"}
+      </p>
+      <button class="quiz-next" onclick="startQuiz(activeProgram)">
+        TRY AGAIN
+      </button>
+      <button class="back-btn" style="margin-top:20px"
+        onclick="openPage('programs')">
+        BACK TO PROGRAMS
+      </button>
+    </div>
+  `;
+}
+
+
+/* ==================================
+   CONTACT FORM
+================================== */
+
+document.getElementById("contactForm")
+.addEventListener("submit",function(event) {
+
+  event.preventDefault();
+
+  document.getElementById("contactMessage").textContent =
+    "Form completed! Connect a secure form backend to receive enquiries.";
+
+  this.reset();
+
+});
+
+
+/* ==================================
+   PAYMENT
+================================== */
+
+function copyUPI() {
+
+  const upi = document.getElementById("upiId").value;
+
+  if(upi === "YOUR-UPI-ID@BANK") {
+    alert("Please add your official UPI ID first.");
+    return;
+  }
+
+  navigator.clipboard.writeText(upi)
+    .then(() => alert("UPI ID copied!"))
+    .catch(() => alert("Please copy your UPI ID manually."));
+
+}
+
+
+/* ==================================
+   SOCIAL LINKS
+================================== */
+
+function comingSoon(event) {
+  event.preventDefault();
+  alert("Official link will be added soon!");
+}
+
+</script>
+
+</body>
+</html>
