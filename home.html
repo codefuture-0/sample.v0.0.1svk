@@ -1,770 +1,475 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Saandeepani Vidya Kendram</title>
-
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet">
-
 <style>
-:root {
-    --black:#05070c;
-    --panel:#0d1420;
-    --gold:#e8bd62;
-    --gold-light:#ffe5a0;
-    --blue:#56b9ef;
-    --blue-light:#a5e1ff;
-    --white:#f4f6fa;
-    --muted:#aab5c3;
-    --border:rgba(232,189,98,.35);
-}
+:root{--bg:#05070c;--panel:#0c1420;--panel2:#111e2d;--gold:#e8bd62;--gold2:#ffe6a6;--blue:#56b9ef;--blue2:#a5e1ff;--white:#f4f6fa;--muted:#aab5c3;--line:rgba(232,189,98,.32);--green:#8ce2aa}
 *{box-sizing:border-box;margin:0;padding:0}
-body{
-    font-family:'Outfit',sans-serif;color:var(--white);
-    background:radial-gradient(ellipse at 15% 10%,rgba(35,112,160,.18),transparent 38%),
-    radial-gradient(ellipse at 85% 25%,rgba(193,145,52,.13),transparent 35%),var(--black);
-    min-height:100vh;
-}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer}
-header{
-    height:76px;padding:0 6%;display:flex;align-items:center;
-    justify-content:space-between;position:sticky;top:0;z-index:100;
-    background:rgba(4,7,12,.94);border-bottom:1px solid var(--border);
-    backdrop-filter:blur(16px)
-}
-.brand{font-family:'Orbitron',sans-serif;font-size:clamp(12px,2vw,19px);
-font-weight:800;letter-spacing:1px;color:var(--gold-light)}
-.brand span{color:var(--blue)}
-.menu-btn{
-    border:1px solid var(--gold);color:var(--gold-light);
-    background:linear-gradient(145deg,#172333,#080c13);
-    border-radius:10px;padding:10px 15px
-}
-.menu-panel{
-    display:none;position:absolute;right:6%;top:67px;width:min(260px,88vw);
-    padding:12px;border:1px solid var(--gold);border-radius:14px;
-    background:#0a111b;box-shadow:0 15px 40px #000
-}
-.menu-panel.open{display:block}
-.menu-panel button{
-    display:block;width:100%;text-align:left;padding:12px;border:0;
-    border-radius:8px;color:var(--white);background:transparent
-}
-.menu-panel button:hover{color:var(--gold-light);background:rgba(86,185,239,.1)}
-main{max-width:1250px;margin:auto;padding:30px 5% 60px}
-.hero{
-    min-height:340px;display:flex;flex-direction:column;justify-content:center;
-    align-items:center;text-align:center;padding:55px 15px;
-    border:1px solid rgba(86,185,239,.35);border-radius:24px;
-    background:linear-gradient(135deg,rgba(14,27,42,.95),rgba(7,10,16,.92));
-    box-shadow:inset 0 0 35px rgba(86,185,239,.07);position:relative
-}
+body{font-family:Outfit,sans-serif;color:var(--white);min-height:100vh;background:radial-gradient(ellipse at 15% 10%,rgba(35,112,160,.18),transparent 38%),radial-gradient(ellipse at 85% 25%,rgba(193,145,52,.13),transparent 35%),var(--bg)}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+header{height:74px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;background:rgba(4,7,12,.95);border-bottom:1px solid var(--line);backdrop-filter:blur(16px)}
+.brand{font-family:Orbitron,sans-serif;font-size:clamp(11px,2vw,18px);font-weight:800;letter-spacing:1px;color:var(--gold2)}.brand span{color:var(--blue)}
+.menu-btn{border:1px solid var(--gold);color:var(--gold2);background:linear-gradient(145deg,#172333,#080c13);border-radius:10px;padding:10px 15px}
+.menu-panel{display:none;position:absolute;right:5%;top:66px;width:min(270px,90vw);padding:10px;border:1px solid var(--gold);border-radius:14px;background:#0a111b;box-shadow:0 15px 40px #000}
+.menu-panel.open{display:block}.menu-panel button{display:block;width:100%;text-align:left;padding:11px;border:0;border-radius:8px;color:var(--white);background:transparent}.menu-panel button:hover{color:var(--gold2);background:rgba(86,185,239,.1)}
+main{max-width:1250px;margin:auto;padding:28px 5% 55px}
+.view{display:none;animation:appear .35s ease;min-height:65vh}.view.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(10px) scale(.99)}to{opacity:1;transform:none}}
+.hero{min-height:330px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:48px 18px;border:1px solid rgba(86,185,239,.35);border-radius:24px;background:linear-gradient(135deg,rgba(14,27,42,.96),rgba(7,10,16,.94));box-shadow:inset 0 0 35px rgba(86,185,239,.07);position:relative}
 .hero:before{content:"";position:absolute;inset:10px;border:1px solid rgba(232,189,98,.22);border-radius:17px;pointer-events:none}
-.hero h1{
-    font-family:'Orbitron',sans-serif;font-size:clamp(25px,5vw,48px);
-    line-height:1.3;background:linear-gradient(90deg,var(--gold-light),#c79b43,var(--blue-light));
-    -webkit-background-clip:text;color:transparent
-}
-.hero p{max-width:700px;margin-top:17px;color:var(--muted);line-height:1.8}
-.eyebrow{color:var(--blue-light);text-transform:uppercase;letter-spacing:4px;font-size:11px;margin-bottom:13px}
-.section-heading{text-align:center;margin:45px 0 22px}
-.section-heading h2,.page-title{font-family:'Orbitron',sans-serif;color:var(--gold-light)}
-.section-heading p{color:var(--muted);margin-top:8px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.card{
-    min-height:155px;padding:24px;border-radius:17px;border:1px solid var(--border);
-    background:linear-gradient(145deg,rgba(20,34,49,.95),rgba(7,11,18,.98));
-    transition:.25s;cursor:pointer
-}
-.card:hover{transform:translateY(-5px);border-color:var(--blue);box-shadow:0 0 25px rgba(86,185,239,.14)}
-.card .symbol{font-size:27px;margin-bottom:12px}
-.card h3{color:var(--gold-light);margin-bottom:8px}
-.card p{color:var(--muted);line-height:1.6;font-size:14px}
-.view{display:none;animation:portalIn .4s ease;min-height:65vh}
-.view.active{display:block}
-@keyframes portalIn{from{opacity:0;transform:scale(.97) translateY(12px)}to{opacity:1;transform:scale(1) translateY(0)}}
-.back-btn,.primary-btn,.secondary-btn{
-    padding:11px 18px;border-radius:9px;margin:8px 8px 8px 0;font-weight:600
-}
-.back-btn,.secondary-btn{color:var(--blue-light);border:1px solid var(--blue);background:#0a1724}
-.primary-btn{color:#111;border:1px solid var(--gold-light);background:linear-gradient(110deg,var(--gold-light),#c18d35)}
-.primary-btn:hover,.secondary-btn:hover,.back-btn:hover{transform:translateY(-2px);box-shadow:0 0 17px rgba(86,185,239,.2)}
-.page-title{font-size:clamp(22px,4vw,31px);margin:22px 0 12px}
-.page-intro{color:var(--muted);line-height:1.8;margin-bottom:22px}
-.panel{
-    background:linear-gradient(145deg,rgba(17,29,43,.96),rgba(7,11,18,.98));
-    border:1px solid var(--border);border-radius:17px;padding:23px;margin:18px 0
-}
-.panel h3{color:var(--blue-light);margin-bottom:12px}
-.panel p,.panel li{color:var(--muted);line-height:1.8}
-.panel ul{padding-left:20px}
-.field{margin:14px 0}
-.field label{display:block;color:var(--gold-light);margin-bottom:7px;font-size:14px}
-.field input,.field select,.field textarea{
-    width:100%;padding:12px 13px;color:white;background:#070d15;
-    border:1px solid rgba(86,185,239,.4);border-radius:8px;outline:none
-}
-.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)}
-.field select option{background:#0b1420}
-.field textarea{min-height:100px;resize:vertical}
+.hero h1{font-family:Orbitron,sans-serif;font-size:clamp(25px,5vw,47px);line-height:1.3;background:linear-gradient(90deg,var(--gold2),#c79b43,var(--blue2));-webkit-background-clip:text;color:transparent}
+.hero p{max-width:720px;margin-top:16px;color:var(--muted);line-height:1.8}
+.eyebrow{color:var(--blue2);text-transform:uppercase;letter-spacing:4px;font-size:11px;margin-bottom:12px}
+.section-heading{text-align:center;margin:42px 0 20px}.section-heading h2,.page-title{font-family:Orbitron,sans-serif;color:var(--gold2)}.section-heading p{color:var(--muted);margin-top:8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:16px}
+.card{min-height:145px;padding:22px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(145deg,rgba(20,34,49,.95),rgba(7,11,18,.98));transition:.22s;cursor:pointer}
+.card:hover{transform:translateY(-4px);border-color:var(--blue);box-shadow:0 0 24px rgba(86,185,239,.13)}
+.symbol{font-size:27px;margin-bottom:10px}.card h3{color:var(--gold2);margin-bottom:7px}.card p{color:var(--muted);line-height:1.6;font-size:14px}
+.page-title{font-size:clamp(22px,4vw,30px);margin:20px 0 12px}.page-intro{color:var(--muted);line-height:1.8;margin-bottom:20px}
+.back-btn,.primary-btn,.secondary-btn{padding:10px 17px;border-radius:9px;margin:7px 7px 7px 0;font-weight:600;transition:.2s}
+.back-btn,.secondary-btn{color:var(--blue2);border:1px solid var(--blue);background:#0a1724}
+.primary-btn{color:#111;border:1px solid var(--gold2);background:linear-gradient(110deg,var(--gold2),#c18d35)}
+.primary-btn:hover,.secondary-btn:hover,.back-btn:hover{transform:translateY(-2px);box-shadow:0 0 15px rgba(86,185,239,.2)}
+.panel{background:linear-gradient(145deg,rgba(17,29,43,.96),rgba(7,11,18,.98));border:1px solid var(--line);border-radius:16px;padding:21px;margin:16px 0}
+.panel h3{color:var(--blue2);margin-bottom:12px}.panel p,.panel li{color:var(--muted);line-height:1.8}.panel ul{padding-left:20px}
+.field{margin:13px 0}.field label{display:block;color:var(--gold2);margin-bottom:7px;font-size:14px}
+.field input,.field select,.field textarea{width:100%;padding:11px 12px;color:white;background:#070d15;border:1px solid rgba(86,185,239,.4);border-radius:8px;outline:none}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)}.field select option{background:#0b1420}.field textarea{min-height:95px;resize:vertical}
 .program-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}
-.program-option{
-    border:1px solid var(--border);background:#0b1420;padding:17px;
-    border-radius:12px;color:var(--white);text-align:left;transition:.2s
-}
-.program-option strong{color:var(--gold-light);display:block;margin-bottom:6px}
-.program-option small{color:var(--muted);line-height:1.5}
-.program-option:hover{border-color:var(--blue);transform:translateY(-3px)}
-.question{
-    border:1px solid rgba(86,185,239,.25);border-radius:12px;
-    padding:18px;margin:14px 0;background:rgba(4,9,15,.65)
-}
-.question h4{color:var(--gold-light);margin-bottom:12px;line-height:1.5}
-.answer-option{
-    display:block;padding:10px;border:1px solid rgba(255,255,255,.12);
-    border-radius:8px;margin:7px 0;color:var(--muted);cursor:pointer
-}
-.answer-option:hover{border-color:var(--blue);color:white}
-.answer-option input{margin-right:9px;accent-color:var(--gold)}
-.notice{color:var(--blue-light);margin:12px 0;line-height:1.6}
-.success{color:#9ce7b4}
-.error{color:#ffadad}
-.gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
-.gallery-item{border:1px solid var(--border);border-radius:13px;overflow:hidden;background:#0c1420}
-.gallery-item img{width:100%;height:165px;object-fit:cover;display:block}
-.gallery-item p{padding:12px;color:var(--gold-light)}
-footer{border-top:1px solid var(--border);margin-top:55px;padding:30px 5%;text-align:center;background:rgba(4,7,12,.8)}
-footer h3{color:var(--gold-light);font-family:'Orbitron',sans-serif;margin-bottom:10px}
-footer p{color:var(--muted);line-height:1.8;font-size:14px}
-.footer-links{margin:15px 0}
-.footer-links button{border:0;color:var(--blue-light);background:transparent;margin:5px 9px;text-decoration:underline}
-.hidden{display:none!important}
-@media(max-width:600px){
-    header{height:68px;padding:0 4%}
-    main{padding:20px 4% 45px}
-    .hero{min-height:300px;padding:40px 18px}
-    .card{min-height:130px;padding:18px}
-    .panel{padding:17px}
-}
+.program-option{border:1px solid var(--line);background:#0b1420;padding:17px;border-radius:12px;color:var(--white);text-align:left;transition:.2s}
+.program-option strong{color:var(--gold2);display:block;margin-bottom:6px}.program-option small{color:var(--muted);line-height:1.5}.program-option:hover{border-color:var(--blue);transform:translateY(-3px)}
+.notice{color:var(--blue2);margin:10px 0;line-height:1.6}.success{color:var(--green)}.error{color:#ffadad}.hidden{display:none!important}
+.quest-poster{border:1px solid rgba(232,189,98,.55);border-radius:19px;padding:clamp(20px,4vw,38px);text-align:center;background:radial-gradient(circle at 50% 0%,rgba(75,160,210,.25),transparent 55%),linear-gradient(145deg,#10243a,#080d16);box-shadow:inset 0 0 30px rgba(232,189,98,.08)}
+.quest-title{font-family:Orbitron,sans-serif;font-size:clamp(25px,5vw,43px);color:var(--gold2);text-shadow:0 0 20px rgba(232,189,98,.22)}
+.quest-tag{color:var(--blue2);letter-spacing:2px;margin:10px 0 18px;font-size:13px}
+.avatar-row{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0}.avatar-choice{font-size:32px;padding:12px 18px;border:1px solid var(--line);background:#09121d;border-radius:12px}.avatar-choice.selected{border:2px solid var(--gold);background:#1b2633;box-shadow:0 0 16px rgba(232,189,98,.2)}
+ .map-shell{position:relative;overflow:hidden;padding:0;border:1px solid rgba(232,189,98,.65);border-radius:20px;background:#10243a;box-shadow:0 12px 35px rgba(0,0,0,.4)}
+.map-art{display:block;width:100%;height:auto;aspect-ratio:1648/928;object-fit:cover}
+.map-grid{position:absolute;inset:0;pointer-events:none}
+.destination{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);width:9.2%;aspect-ratio:1;height:auto;padding:0;border-radius:50%;border:2px solid transparent;background:transparent;color:transparent;box-shadow:none;pointer-events:auto;cursor:pointer;transition:transform .18s,box-shadow .18s}
+.destination:after{content:"";position:absolute;inset:-7%;border:2px solid transparent;border-radius:50%;pointer-events:none}
+.destination strong,.destination small,.destination .dest-emoji,.destination .dest-status{display:none}
+.destination:hover:not(:disabled){transform:translate(-50%,-50%) scale(1.12);filter:none;box-shadow:0 0 0 3px rgba(255,255,255,.5),0 0 22px rgba(255,220,100,.9)}
+.destination.current{border-color:rgba(126,224,255,.95);background:rgba(75,190,255,.14);box-shadow:0 0 0 5px rgba(86,185,239,.28),0 0 26px rgba(86,185,239,.9);animation:levelPulse 1.8s infinite}
+.destination.current:after{border-color:#fff0a8;box-shadow:0 0 15px #ffe18a}
+.destination.done:after{content:"✓";display:flex;align-items:center;justify-content:center;inset:0;background:rgba(18,130,75,.78);border:3px solid #d7ffd9;color:white;font-size:clamp(16px,3vw,34px);font-weight:900;text-shadow:0 2px 5px #000}
+.destination:disabled{opacity:.4;cursor:not-allowed;filter:none}
+.destination:disabled:hover{box-shadow:none;transform:translate(-50%,-50%)}
+@keyframes levelPulse{50%{transform:translate(-50%,-50%) scale(1.06);box-shadow:0 0 0 8px rgba(86,185,239,.12),0 0 30px rgba(86,185,239,.7)}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.stat{padding:14px;border:1px solid rgba(86,185,239,.25);border-radius:12px;background:#09131f}.stat strong{display:block;color:var(--gold2);font-size:22px}.stat span{color:var(--muted);font-size:12px}
+.question{border:1px solid rgba(86,185,239,.25);border-radius:12px;padding:16px;margin:12px 0;background:rgba(4,9,15,.65)}
+.question h4{color:var(--gold2);margin-bottom:11px;line-height:1.5}
+.answer-option{display:block;padding:10px;border:1px solid rgba(255,255,255,.12);border-radius:8px;margin:7px 0;color:var(--muted);cursor:pointer}
+.answer-option:hover{border-color:var(--blue);color:white}.answer-option input{margin-right:9px;accent-color:var(--gold)}
+.progress-track{height:10px;border-radius:20px;background:#202c39;overflow:hidden;margin:9px 0}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--gold));transition:width .3s}
+.badge-list{display:flex;gap:8px;flex-wrap:wrap}.badge-chip{padding:8px 11px;border:1px solid var(--gold);border-radius:20px;color:var(--gold2);background:#161c22;font-size:13px}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px}.gallery-item{border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#0c1420}.gallery-item img{width:100%;height:165px;object-fit:cover;display:block}.gallery-item p{padding:12px;color:var(--gold2)}
+footer{border-top:1px solid var(--line);margin-top:50px;padding:28px 5%;text-align:center;background:rgba(4,7,12,.8)}footer h3{color:var(--gold2);font-family:Orbitron,sans-serif;margin-bottom:10px}footer p{color:var(--muted);line-height:1.8;font-size:14px}.footer-links{margin:14px 0}.footer-links button{border:0;color:var(--blue2);background:transparent;margin:5px 9px;text-decoration:underline}
+@media(max-width:600px){header{height:67px;padding:0 4%}main{padding:18px 4% 42px}.hero{min-height:285px;padding:35px 16px}.panel{padding:16px}.destination{width:9.2%}}
 </style>
 </head>
-
 <body>
-
 <header>
-    <div class="brand">SAANDEEPANI <span>VIDYA KENDRAM</span></div>
-    <button class="menu-btn" onclick="toggleMenu()">☰ MENU</button>
-    <nav class="menu-panel" id="menuPanel">
-        <button onclick="openPage('home')">⌂ Home</button>
-        <button onclick="openPage('about')">About Us</button>
-        <button onclick="openPage('programs')">Programs</button>
-        <button onclick="openPage('events')">Competitions & Events</button>
-        <button onclick="openPage('achievements')">Achievements</button>
-        <button onclick="openPage('gallery')">Gallery</button>
-        <button onclick="openPage('blog')">Blog</button>
-        <button onclick="openPage('contact')">Contact</button>
-        <button onclick="openPage('payments')">Payments</button>
-    </nav>
+ <div class="brand">SAANDEEPANI <span>VIDYA KENDRAM</span></div>
+ <button class="menu-btn" onclick="toggleMenu()">☰ MENU</button>
+ <nav class="menu-panel" id="menuPanel">
+  <button onclick="openPage('home')">⌂ Home</button><button onclick="openPage('about')">About Us</button>
+  <button onclick="openPage('programs')">Programs</button><button onclick="openPage('events')">Competitions & Events</button>
+  <button onclick="openPage('achievements')">Achievements</button><button onclick="openPage('gallery')">Gallery</button>
+  <button onclick="openPage('blog')">Blog</button><button onclick="openPage('contact')">Contact</button><button onclick="openPage('payments')">Payments</button>
+ </nav>
 </header>
 
 <main>
-
-<!-- HOME -->
 <section class="view active" id="home">
-    <div class="hero">
-        <div class="eyebrow">Learn • Grow • Achieve</div>
-        <h1>Saandeepani<br>Vidya Kendram</h1>
-        <p>Empowering young minds through learning, creativity, confidence and the joy of discovery.</p>
-        <button class="primary-btn" onclick="openPage('programs')">Explore Programs →</button>
-    </div>
-
-    <div class="section-heading">
-        <h2>Explore Our Kendram</h2>
-        <p>Choose a section to discover more.</p>
-    </div>
-
-    <div class="cards">
-        <div class="card" onclick="openPage('about')"><div class="symbol">✦</div><h3>About Us</h3><p>Discover our vision, mission and learning approach.</p></div>
-        <div class="card" onclick="openPage('programs')"><div class="symbol">🧠</div><h3>Programs</h3><p>Explore programs and try class-level activities.</p></div>
-        <div class="card" onclick="openPage('events')"><div class="symbol">🏆</div><h3>Competitions & Events</h3><p>Discover activities, celebrations and events.</p></div>
-        <div class="card" onclick="openPage('achievements')"><div class="symbol">⭐</div><h3>Achievements</h3><p>Celebrate student participation and accomplishments.</p></div>
-        <div class="card" onclick="openPage('gallery')"><div class="symbol">▧</div><h3>Gallery</h3><p>Explore moments from classes and events.</p></div>
-        <div class="card" onclick="openPage('blog')"><div class="symbol">✎</div><h3>Blog</h3><p>Read about learning, memory and development.</p></div>
-        <div class="card" onclick="openPage('contact')"><div class="symbol">✉</div><h3>Contact</h3><p>Send an enquiry for a parent or student.</p></div>
-        <div class="card" onclick="openPage('payments')"><div class="symbol">₹</div><h3>Payments</h3><p>View UPI payment information and QR placeholder.</p></div>
-    </div>
+ <div class="hero"><div class="eyebrow">Learn • Grow • Achieve</div><h1>Saandeepani<br>Vidya Kendram</h1>
+  <p>Empowering young minds through learning, creativity, confidence and the joy of discovery.</p>
+  <button class="primary-btn" onclick="openPage('programs')">Explore Programs →</button>
+ </div>
+ <div class="section-heading"><h2>Explore Our Kendram</h2><p>Choose a section to discover more.</p></div>
+ <div class="cards">
+  <div class="card" onclick="openPage('about')"><div class="symbol">✦</div><h3>About Us</h3><p>Our vision, mission and learning approach.</p></div>
+  <div class="card" onclick="openPage('programs')"><div class="symbol">🧠</div><h3>Programs</h3><p>Explore activities, maths adventures and learning programs.</p></div>
+  <div class="card" onclick="openPage('events')"><div class="symbol">🏆</div><h3>Competitions & Events</h3><p>Activities, workshops and celebrations.</p></div>
+  <div class="card" onclick="openPage('achievements')"><div class="symbol">⭐</div><h3>Achievements</h3><p>Celebrate participation and progress.</p></div>
+  <div class="card" onclick="openPage('gallery')"><div class="symbol">▧</div><h3>Gallery</h3><p>Moments from classes and events.</p></div>
+  <div class="card" onclick="openPage('blog')"><div class="symbol">✎</div><h3>Blog</h3><p>Ideas about learning and development.</p></div>
+  <div class="card" onclick="openPage('contact')"><div class="symbol">✉</div><h3>Contact</h3><p>Parent and student enquiry form.</p></div>
+  <div class="card" onclick="openPage('payments')"><div class="symbol">₹</div><h3>Payments</h3><p>UPI details and QR placeholder.</p></div>
+ </div>
 </section>
 
-<!-- ABOUT -->
-<section class="view" id="about">
-    <button class="back-btn" onclick="goBack()">← Back</button>
-    <h2 class="page-title">About Saandeepani Vidya Kendram</h2>
-    <p class="page-intro">A learning space focused on helping students explore their abilities, build confidence and develop useful skills.</p>
-    <div class="panel"><h3>Our Vision</h3><p>To encourage confident, curious and capable learners who enjoy discovering new things.</p></div>
-    <div class="panel"><h3>Our Mission</h3><p>To provide engaging learning experiences that support memory, reasoning, creativity and personal development.</p></div>
-    <div class="panel"><h3>Our Learning Approach</h3><ul><li>Activity-based learning.</li><li>Age-appropriate practice.</li><li>Encouragement and positive feedback.</li><li>Opportunities to build confidence and problem-solving skills.</li></ul></div>
+<section class="view" id="about"><button class="back-btn" onclick="goBack()">← Back</button><h2 class="page-title">About Saandeepani Vidya Kendram</h2>
+ <p class="page-intro">A learning space focused on helping students explore their abilities, build confidence and develop useful skills.</p>
+ <div class="panel"><h3>About Us</h3><p>Saandeepani Vidya Kendram is committed to nurturing young minds through innovative learning methodologies, personalized guidance, and value-based education. Our mission is to help every child discover and develop their unique potential.</p></div>
+ <div class="panel"><h3>Our Vision</h3><p>To encourage confident, curious and capable learners who enjoy discovering new things.</p></div>
+ <div class="panel"><h3>Our Learning Approach</h3><ul><li>Activity-based learning.</li><li>Age-appropriate practice.</li><li>Encouragement and positive feedback.</li><li>Opportunities to build confidence and problem-solving skills.</li></ul></div>
 </section>
 
-<!-- PROGRAMS -->
-<section class="view" id="programs">
-    <button class="back-btn" onclick="goBack()">← Back</button>
-    <h2 class="page-title">Programs & Activities</h2>
-    <p class="page-intro"><strong style="color:var(--gold-light)">Important:</strong> First select the student's class. Each program has its own 10-question bank for every class. The website randomly selects five questions.</p>
-
-    <div class="panel" id="classPanel">
-        <h3>Step 1 — Select Student's Class</h3>
-        <div class="field">
-            <label for="studentStandard">Choose class standard</label>
-            <select id="studentStandard">
-                <option value="">-- Select Class --</option>
-                <option value="1">Class 1</option><option value="2">Class 2</option>
-                <option value="3">Class 3</option><option value="4">Class 4</option>
-                <option value="5">Class 5</option><option value="6">Class 6</option>
-                <option value="7">Class 7</option><option value="8">Class 8</option>
-                <option value="9">Class 9</option><option value="10">Class 10</option>
-                <option value="11">Class 11</option><option value="12">Class 12</option>
-            </select>
-        </div>
-        <button class="primary-btn" onclick="confirmStandard()">Continue →</button>
-        <p class="notice" id="standardNotice" aria-live="polite"></p>
-    </div>
-
-    <div class="panel hidden" id="programPanel">
-        <h3 id="selectedClassHeading">Step 2 — Choose a Program</h3>
-        <p class="notice">Choose a program. Five random questions will be selected from its class-level question bank.</p>
-        <div class="program-grid" id="programGrid"></div>
-    </div>
-
-    <div class="panel hidden" id="quizPanel">
-        <button class="back-btn" onclick="backToPrograms()">← Programs</button>
-        <h3 id="quizTitle">Activity</h3>
-        <p class="notice" id="quizLevel"></p>
-        <div id="questionArea"></div>
-        <button class="primary-btn" id="submitQuizBtn" onclick="submitQuiz()">Submit Answers</button>
-        <p id="quizResult" aria-live="polite"></p>
-        <button class="secondary-btn hidden" id="retryBtn" onclick="retryQuiz()">Try Another 5 Questions</button>
-    </div>
+<section class="view" id="programs"><button class="back-btn" onclick="goBack()">← Back</button><h2 class="page-title">Programs & Activities</h2>
+ <p class="page-intro">Choose a program below. The Great Number Quest is reserved for the two mathematics programs. Other programs retain their regular class-level practice quiz.</p>
+ <div class="panel"><h3>Step 1 — Select Student's Class</h3>
+  <div class="field"><label for="studentStandard">Student's class standard</label><select id="studentStandard"><option value="">-- Select Class --</option><script>for(let i=1;i<=12;i++)document.write(`<option value="${i}">Class ${i}</option>`)</script></select></div>
+  <button class="primary-btn" onclick="confirmStandard()">Continue →</button><p id="standardNotice" class="notice" aria-live="polite"></p>
+ </div>
+ <div class="panel hidden" id="programPanel"><h3 id="selectedClassHeading">Step 2 — Choose a Program</h3><div class="program-grid" id="programGrid"></div></div>
+ <div class="panel hidden" id="regularQuizPanel"><button class="back-btn" onclick="backToProgramList()">← Programs</button><h3 id="regularQuizTitle"></h3><p class="notice" id="regularQuizLevel"></p><div id="regularQuestionArea"></div><button class="primary-btn" id="regularSubmit" onclick="submitRegularQuiz()">Submit Answers</button><p id="regularResult" class="notice" aria-live="polite"></p><button class="secondary-btn hidden" id="regularRetry" onclick="retryRegularQuiz()">Try Another 5</button></div>
 </section>
 
-<!-- EVENTS -->
-<section class="view" id="events">
-    <button class="back-btn" onclick="goBack()">← Back</button>
-    <h2 class="page-title">Competitions & Events</h2>
-    <p class="page-intro">A place to explore participation, teamwork and creativity.</p>
-    <div class="cards">
-        <div class="card"><div class="symbol">🧩</div><h3>Brain Challenges</h3><p>Reasoning and puzzle-based activities.</p></div>
-        <div class="card"><div class="symbol">🎤</div><h3>Stage Activities</h3><p>Opportunities to practise confidence and communication.</p></div>
-        <div class="card"><div class="symbol">🎉</div><h3>Celebrations</h3><p>Special days and learning celebrations.</p></div>
-        <div class="card"><div class="symbol">💡</div><h3>Workshops</h3><p>Interactive sessions and group learning.</p></div>
-    </div>
+<!-- THE GREAT NUMBER QUEST: mathematics programs only -->
+<section class="view" id="numberQuest">
+ <button class="back-btn" onclick="returnToPrograms()">← Back to Programs</button>
+ <div class="quest-poster">
+  <div style="font-size:40px">🗺️ ✨ 🏰</div>
+  <h2 class="quest-title">THE GREAT NUMBER QUEST</h2>
+  <p class="quest-tag">A MAGICAL JOURNEY THROUGH THE WORLD OF NUMBERS</p>
+  <p style="color:var(--muted);line-height:1.7">Learn with curiosity. Think with confidence. Travel through exciting number destinations!</p>
+  <button class="primary-btn" onclick="showQuestRegistration()">🚀 START MY JOURNEY</button>
+ </div>
+ <div class="panel hidden" id="questRegistration">
+  <h3>Ready, Explorer?</h3>
+  <p class="notice">Enter a player name, choose your character and jump straight into the game. No OTP, phone number or email needed!</p>
+  <div class="field"><label for="questStudentName">Player Name</label><input id="questStudentName" maxlength="24" placeholder="What should we call you?"></div>
+  <p class="notice">Your class has already been selected on the Programs page.</p>
+  <h3 style="margin-top:18px">Choose Your Avatar</h3>
+  <div class="avatar-row" id="avatarChoices">
+   <button class="avatar-choice selected" data-avatar="👦" onclick="selectAvatar(this)">👦</button>
+   <button class="avatar-choice" data-avatar="👧" onclick="selectAvatar(this)">👧</button>
+   <button class="avatar-choice" data-avatar="🧑" onclick="selectAvatar(this)">🧑</button>
+   <button class="avatar-choice" data-avatar="🧙" onclick="selectAvatar(this)">🧙</button>
+  </div>
+  <button class="primary-btn" onclick="createQuestProfile()">LET'S PLAY! →</button><p id="registrationNotice" class="notice"></p>
+ </div>
+ <div class="hidden" id="questDashboard">
+  <div class="panel">
+   <h3 id="questWelcome"></h3>
+   <div class="stats" id="questStats"></div>
+   <p style="margin-top:13px;color:var(--muted)">Journey progress</p><div class="progress-track"><div class="progress-fill" id="questProgress"></div></div><p id="questProgressText" class="notice"></p>
+   <h3 style="margin-top:18px">Badges Earned</h3><div class="badge-list" id="questBadges"></div>
+  </div>
+  <h3 class="page-title">🗺️ Your Adventure Map</h3><p class="page-intro">Follow the winding trail like a level-based adventure game. Tap the glowing level to play. Earn 3 stars to unlock the next level!</p>
+  <div class="map-shell"><img class="map-art" src="great-number-quest-map.png" alt="Fantasy adventure map with mountains, rivers, clouds and a winding golden road"><div class="map-grid" id="destinationMap" aria-label="Interactive level map"></div></div>
+  <div class="panel"><h3>Parent Progress View</h3><p>This local demo dashboard shows the progress available on this browser only. Cross-device parent access requires secure accounts and a database.</p><button class="secondary-btn" onclick="showParentSummary()">View Progress Summary</button><div id="parentSummary" class="notice"></div></div>
+ </div>
+ <div class="panel hidden" id="destinationQuiz">
+  <button class="back-btn" onclick="backToMap()">← Journey Map</button>
+  <h3 id="destinationHeading"></h3><p class="notice" id="destinationInstructions"></p>
+  <div class="stats"><div class="stat"><strong id="questionCounter">25</strong><span>Questions this destination</span></div><div class="stat"><strong id="difficultyLabel">Starter</strong><span>Difficulty</span></div><div class="stat"><strong id="quizDestinationNumber">1 / 15</strong><span>Destination</span></div></div>
+  <div id="questQuestionArea"></div>
+  <button class="primary-btn" id="questSubmit" onclick="submitDestination()">Complete Destination</button>
+  <div id="destinationResult" class="panel hidden" aria-live="polite"></div>
+ </div>
 </section>
 
-<!-- ACHIEVEMENTS -->
-<section class="view" id="achievements">
-    <button class="back-btn" onclick="goBack()">← Back</button>
-    <h2 class="page-title">Achievements</h2>
-    <p class="page-intro">We value every step of learning — participation, practice, improvement and the confidence to try something new.</p>
-    <div class="panel"><h3>Student Milestones</h3><p>Photos, certificates, awards and student accomplishments can be added here.</p></div>
-    <div class="panel"><h3>Our Celebrations</h3><p>Share verified achievements and special moments from the Kendram.</p></div>
+<section class="view" id="events"><button class="back-btn" onclick="goBack()">← Back</button><h2 class="page-title">Competitions & Events</h2><p class="page-intro">A place to explore participation, teamwork and creativity.</p>
+ <div class="cards"><div class="card"><div class="symbol">🧩</div><h3>Brain Challenges</h3><p>Reasoning and puzzle-based activities.</p></div><div class="card"><div class="symbol">🎤</div><h3>Stage Activities</h3><p>Opportunities to practise confidence and communication.</p></div><div class="card"><div class="symbol">🎉</div><h3>Celebrations</h3><p>Special days and learning celebrations.</p></div><div class="card"><div class="symbol">💡</div><h3>Workshops</h3><p>Interactive sessions and group learning.</p></div></div>
 </section>
-
-<!-- GALLERY -->
-<section class="view" id="gallery">
-    <button class="back-btn" onclick="goBack()">← Back</button>
-    <h2 class="page-title">Gallery</h2>
-    <p class="page-intro">Sample images are shown for now. We can replace them with your actual photographs later.</p>
-    <div class="gallery-grid">
-        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=800" alt="Classroom learning"><p>Classes</p></div>
-        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=800" alt="Group celebration"><p>Celebrations</p></div>
-        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1529390079861-591de354faf5?w=800" alt="Student activity"><p>Competitions</p></div>
-        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800" alt="Workshop"><p>Workshops</p></div>
-        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=800" alt="Counselling"><p>Counselling</p></div>
-        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=800" alt="Special event"><p>Special Events</p></div>
-    </div>
+<section class="view" id="achievements"><button class="back-btn" onclick="goBack()">← Back</button><h2 class="page-title">Achievements</h2><p class="page-intro">We value every step of learning — participation, practice, improvement and the confidence to try something new.</p><div class="panel"><h3>Student Milestones</h3><p>Photos, certificates, awards and student accomplishments can be added here.</p></div></section>
+<section class="view" id="gallery"><button class="back-btn" onclick="goBack()">← Back</button><h2 class="page-title">Gallery</h2><p class="page-intro">Sample images are shown for now. Replace these with your own photos later.</p>
+ <div class="gallery-grid">
+  <div class="gallery-item"><img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=800" alt="Classroom learning"><p>Classes</p></div>
+  <div class="gallery-item"><img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=800" alt="Group celebration"><p>Celebrations</p></div>
+  <div class="gallery-item"><img src="https://images.unsplash.com/photo-1529390079861-591de354faf5?w=800" alt="Student activity"><p>Competitions</p></div>
+  <div class="gallery-item"><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800" alt="Workshop"><p>Workshops</p></div>
+  <div class="gallery-item"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=800" alt="Counselling"><p>Counselling</p></div>
+  <div class="gallery-item"><img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=800" alt="Special event"><p>Special Events</p></div>
+ </div>
 </section>
-
-<!-- BLOG -->
-<section class="view" id="blog">
-    <button class="back-btn" onclick="goBack()">← Back</button>
-    <h2 class="page-title">Learning Blog</h2>
-    <div class="panel"><h3>Why Is Regular Practice Helpful?</h3><p>Short, regular practice sessions can help learners become familiar with new ideas and build confidence.</p></div>
-    <div class="panel"><h3>Learning Through Curiosity</h3><p>Asking questions, exploring examples and discussing ideas can make learning more engaging.</p></div>
-    <div class="panel"><h3>Building Confidence</h3><p>Encouragement, patience and celebrating progress can help students feel comfortable trying new challenges.</p></div>
+<section class="view" id="blog"><button class="back-btn" onclick="goBack()">← Back</button><h2 class="page-title">Learning Blog</h2><div class="panel"><h3>Why Is Regular Practice Helpful?</h3><p>Short, regular practice sessions can help learners become familiar with new ideas and build confidence.</p></div><div class="panel"><h3>Learning Through Curiosity</h3><p>Asking questions, exploring examples and discussing ideas can make learning more engaging.</p></div><div class="panel"><h3>Building Confidence</h3><p>Encouragement, patience and celebrating progress can help students feel comfortable trying new challenges.</p></div></section>
+<section class="view" id="contact"><button class="back-btn" onclick="goBack()">← Back</button><h2 class="page-title">Contact & Student Enquiry</h2><p class="page-intro">Parents or guardians can use this form to share an enquiry. This demo does not send or save the information.</p>
+ <form class="panel" id="contactForm"><h3>Parent / Guardian Details</h3>
+  <div class="field"><label for="parentName">Parent / Guardian Name *</label><input id="parentName" required></div><div class="field"><label for="parentPhone">Parent Mobile Number *</label><input id="parentPhone" type="tel" required></div><div class="field"><label for="parentEmail">Email Address</label><input id="parentEmail" type="email"></div><div class="field"><label for="alternatePhone">Alternate Phone Number</label><input id="alternatePhone" type="tel"></div>
+  <h3>Student Details</h3><div class="field"><label for="studentName">Student Name *</label><input id="studentName" required></div><div class="field"><label for="studentAge">Student Age</label><input id="studentAge" type="number" min="3" max="25"></div>
+  <div class="field"><label for="studentClassContact">Student Class *</label><select id="studentClassContact" required><option value="">Select class</option><script>for(let i=1;i<=12;i++)document.write(`<option>Class ${i}</option>`)</script></select></div>
+  <div class="field"><label for="schoolName">School Name</label><input id="schoolName"></div><div class="field"><label for="interestedProgram">Interested Program</label><select id="interestedProgram"><option value="">Select a program</option><option>Abacus Training</option><option>Vedic Mathematics</option><option>Memory Enhancement</option><option>Brain Development</option><option>Personality Development</option><option>DMIT Assessments</option><option>Educational Counselling</option><option>Parent Guidance</option><option>Career Counselling</option></select></div>
+  <div class="field"><label for="message">Message / Enquiry</label><textarea id="message"></textarea></div><div class="field"><label style="color:var(--muted)"><input type="checkbox" required style="width:auto"> I am the parent/guardian and agree to be contacted about this enquiry.</label></div>
+  <button class="primary-btn" type="submit">Submit Enquiry</button><p class="notice" id="contactNotice">Demo only: connect a secure backend before collecting real student details.</p>
+ </form>
 </section>
-
-<!-- CONTACT -->
-<section class="view" id="contact">
-    <button class="back-btn" onclick="goBack()">← Back</button>
-    <h2 class="page-title">Contact & Student Enquiry</h2>
-    <p class="page-intro">Parents or guardians can use this form to share an enquiry.</p>
-
-    <form class="panel" id="contactForm">
-        <h3>Parent / Guardian Details</h3>
-        <div class="field"><label for="parentName">Parent / Guardian Name *</label><input id="parentName" required></div>
-        <div class="field"><label for="parentPhone">Parent Mobile Number *</label><input id="parentPhone" type="tel" required></div>
-        <div class="field"><label for="parentEmail">Email Address</label><input id="parentEmail" type="email"></div>
-        <div class="field"><label for="alternatePhone">Alternate Phone Number</label><input id="alternatePhone" type="tel"></div>
-
-        <h3>Student Details</h3>
-        <div class="field"><label for="studentName">Student Name *</label><input id="studentName" required></div>
-        <div class="field"><label for="studentAge">Student Age</label><input id="studentAge" type="number" min="3" max="25"></div>
-        <div class="field"><label for="studentClassContact">Student Class *</label>
-            <select id="studentClassContact" required>
-                <option value="">Select class</option>
-                <option>Class 1</option><option>Class 2</option><option>Class 3</option>
-                <option>Class 4</option><option>Class 5</option><option>Class 6</option>
-                <option>Class 7</option><option>Class 8</option><option>Class 9</option>
-                <option>Class 10</option><option>Class 11</option><option>Class 12</option>
-            </select>
-        </div>
-        <div class="field"><label for="schoolName">School Name</label><input id="schoolName"></div>
-        <div class="field"><label for="interestedProgram">Interested Program</label>
-            <select id="interestedProgram">
-                <option value="">Select a program</option>
-                <option>Abacus Training</option><option>Vedic Mathematics</option>
-                <option>Memory Enhancement</option><option>Brain Development</option>
-                <option>Personality Development</option><option>DMIT Assessments</option>
-                <option>Educational Counselling</option><option>Parent Guidance</option>
-                <option>Career Counselling</option>
-            </select>
-        </div>
-        <div class="field"><label for="message">Message / Enquiry</label><textarea id="message" placeholder="Write your enquiry here..."></textarea></div>
-        <div class="field"><label style="color:var(--muted)"><input type="checkbox" required style="width:auto"> I am the parent/guardian and agree to be contacted about this enquiry.</label></div>
-        <button class="primary-btn" type="submit">Submit Enquiry</button>
-        <p class="notice" id="contactNotice">Demo only: the form does not save or send details until we connect a secure database.</p>
-    </form>
+<section class="view" id="payments"><button class="back-btn" onclick="goBack()">← Back</button><h2 class="page-title">Payments</h2><p class="page-intro">UPI and QR payment details will be added when the official details are provided.</p>
+ <div class="panel"><h3>UPI Payment</h3><p>Official UPI ID:</p><p id="upiText" style="font-size:20px;color:var(--gold2);margin:12px 0">YOUR-UPI-ID@BANK</p><button class="secondary-btn" onclick="copyUPI()">Copy UPI ID</button><p id="upiNotice" class="notice"></p></div>
+ <div class="panel" style="text-align:center"><h3>Scan QR Code</h3><div style="width:190px;height:190px;max-width:100%;margin:15px auto;border:1px dashed var(--gold);border-radius:12px;display:grid;place-items:center;color:var(--muted);padding:15px">Official QR code will be added here</div><p>Official QR image placeholder.</p></div>
+ <p class="notice">Payment processing is not connected. Verify details with the authorised administrator before making a payment.</p>
 </section>
-
-<!-- PAYMENTS -->
-<section class="view" id="payments">
-    <button class="back-btn" onclick="goBack()">← Back</button>
-    <h2 class="page-title">Payments</h2>
-    <p class="page-intro">UPI and QR payment details will be added after the official details are provided.</p>
-    <div class="panel">
-        <h3>UPI Payment</h3>
-        <p>Official UPI ID:</p>
-        <p id="upiText" style="font-size:20px;color:var(--gold-light);margin:12px 0">YOUR-UPI-ID@BANK</p>
-        <button class="secondary-btn" onclick="copyUPI()">Copy UPI ID</button>
-        <p class="notice" id="upiNotice"></p>
-    </div>
-    <div class="panel" style="text-align:center">
-        <h3>Scan QR Code</h3>
-        <div style="width:190px;height:190px;max-width:100%;margin:15px auto;border:1px dashed var(--gold);border-radius:12px;display:grid;place-items:center;color:var(--muted);padding:15px">Official QR code will be added here</div>
-        <p>We will replace this placeholder with your official QR image.</p>
-    </div>
-    <p class="notice">Payment processing and transaction records are not connected yet. Verify payment details with the authorised administrator before making a payment.</p>
-</section>
-
 </main>
 
-<footer>
-    <h3>Connect With Us</h3>
-    <p>Saandeepani Vidya Kendram</p>
-    <div class="footer-links">
-        <button onclick="comingSoon('WhatsApp')">WhatsApp</button>
-        <button onclick="comingSoon('Instagram')">Instagram</button>
-        <button onclick="comingSoon('Facebook')">Facebook</button>
-        <button onclick="openPage('contact')">Contact Us</button>
-    </div>
-    <p>© <span id="year"></span> Saandeepani Vidya Kendram. All rights reserved.</p>
-</footer>
+<footer><h3>Connect With Us</h3><p>Saandeepani Vidya Kendram</p><div class="footer-links"><button onclick="comingSoon('WhatsApp')">WhatsApp</button><button onclick="comingSoon('Instagram')">Instagram</button><button onclick="comingSoon('Facebook')">Facebook</button><button onclick="openPage('contact')">Contact Us</button></div><p>© <span id="year"></span> Saandeepani Vidya Kendram. All rights reserved.</p></footer>
 
 <script>
-/* ---------------- NAVIGATION ---------------- */
-
-function toggleMenu(){
-    document.getElementById('menuPanel').classList.toggle('open');
-}
-
-function openPage(page){
-    document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
-    const target=document.getElementById(page);
-    if(target) target.classList.add('active');
-    document.getElementById('menuPanel').classList.remove('open');
-    window.scrollTo({top:0,behavior:'smooth'});
-}
-
+/* NAVIGATION */
+function toggleMenu(){document.getElementById('menuPanel').classList.toggle('open')}
+function openPage(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(id).classList.add('active');document.getElementById('menuPanel').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'})}
 function goBack(){openPage('home')}
 function comingSoon(name){alert(name+' official link will be added soon!')}
 document.getElementById('year').textContent=new Date().getFullYear();
 
-/* ---------------- QUESTION BANK ENGINE ---------------- */
-
-/*
-  Each program creates 10 different questions for each selected class.
-  The class number changes the question values and difficulty.
-  Five questions are randomly selected from those 10.
-*/
-
-function makeQuestion(question, correct, wrong1, wrong2, wrong3){
-    const options=[correct,wrong1,wrong2,wrong3].map(String);
-    const correctText=String(correct);
-
-    // Shuffle answer choices without losing the correct answer.
-    for(let i=options.length-1;i>0;i--){
-        const j=Math.floor(Math.random()*(i+1));
-        [options[i],options[j]]=[options[j],options[i]];
-    }
-
-    return {
-        question,
-        options,
-        answer:options.indexOf(correctText)
-    };
-}
-
-function shuffleArray(array){
-    const copy=[...array];
-    for(let i=copy.length-1;i>0;i--){
-        const j=Math.floor(Math.random()*(i+1));
-        [copy[i],copy[j]]=[copy[j],copy[i]];
-    }
-    return copy;
-}
-
-/* PROGRAM 1: ABACUS */
-function abacusBank(c){
-    const bank=[];
-    for(let i=1;i<=10;i++){
-        const a=c+i;
-        const b=i+2;
-        const type=i%5;
-        if(type===0) bank.push(makeQuestion(`What is ${a} + ${b}?`,a+b,a+b+1,a+b-1,a+b+2));
-        if(type===1) bank.push(makeQuestion(`What is ${a+b} - ${b}?`,a,a+1,a-1,a+2));
-        if(type===2) bank.push(makeQuestion(`What is ${a} × 2?`,a*2,a*2+1,a+2,a*3));
-        if(type===3) bank.push(makeQuestion(`What is ${a*2} ÷ 2?`,a,a+1,a-1,a*2));
-        if(type===4) bank.push(makeQuestion(`What is ${a} + ${a}?`,a*2,a*2+2,a*2-1,a*3));
-    }
-    return bank;
-}
-
-/* PROGRAM 2: VEDIC MATHEMATICS */
-function vedicBank(c){
-    const bank=[];
-    for(let i=1;i<=10;i++){
-        const n=c+i;
-        const type=i%5;
-        if(type===0) bank.push(makeQuestion(`What is ${n} × 11?`,n*11,n*10,n*12,n+11));
-        if(type===1) bank.push(makeQuestion(`What is ${n} squared?`,n*n,n*n+1,n*2,n*n-1));
-        if(type===2) bank.push(makeQuestion(`What is ${n*10+5} + 5?`,n*10+10,n*10+5,n*10,n*10+15));
-        if(type===3) bank.push(makeQuestion(`What is ${n*3} ÷ 3?`,n,n+1,n-1,n*3));
-        if(type===4) bank.push(makeQuestion(`What is ${n*9} + ${n}?`,n*10,n*9,n*11,n+9));
-    }
-    return bank;
-}
-
-/* PROGRAM 3: MEMORY ENHANCEMENT */
-function memoryBank(c){
-    const bank=[];
-    const words=['MANGO','RIVER','PLANET','GARDEN','SILVER','ORANGE','BRIDGE','CANDLE','MARKET','FOREST'];
-    for(let i=0;i<10;i++){
-        const word=words[(i+c-1)%words.length];
-        const next=words[(i+c)%words.length];
-        const number=c+i+3;
-        const type=i%3;
-        if(type===0){
-            bank.push(makeQuestion(`Which word comes next in this sequence: ${word}, ${next}, ${word}, ${next}, ...?`,word,next,'TABLE','CLOUD'));
-        }else if(type===1){
-            bank.push(makeQuestion(`What is ${number} + 3?`,number+3,number+2,number+4,number+5));
-        }else{
-            bank.push(makeQuestion(`Which item is a fruit?`,word==='MANGO'||word==='ORANGE'?word:'MANGO','CHAIR','PENCIL','CLOUD'));
-        }
-    }
-    return bank;
-}
-
-/* PROGRAM 4: BRAIN DEVELOPMENT */
-function brainBank(c){
-    const bank=[];
-    for(let i=1;i<=10;i++){
-        const n=c+i;
-        const type=i%5;
-        if(type===0) bank.push(makeQuestion(`Complete the pattern: ${n}, ${n+2}, ${n+4}, ?`,n+6,n+5,n+7,n+8));
-        if(type===1) bank.push(makeQuestion(`Complete the pattern: ${n}, ${n*2}, ${n*3}, ?`,n*4,n*5,n*3+1,n*2));
-        if(type===2) bank.push(makeQuestion(`If today is Monday, what day comes two days later?`,'Wednesday','Tuesday','Thursday','Friday'));
-        if(type===3) bank.push(makeQuestion(`Which one is different?`,'Carrot','Apple','Mango','Banana'));
-        if(type===4) bank.push(makeQuestion(`What is the next letter after ${String.fromCharCode(64+((c+i-1)%20)+1)}?`,String.fromCharCode(64+((c+i)%20)+1),String.fromCharCode(64+((c+i+1)%20)+1),'A','Z'));
-    }
-    return bank;
-}
-
-/* PROGRAM 5: PERSONALITY DEVELOPMENT */
-function personalityBank(c){
-    const situations=[
-        ['A classmate has a different idea. What should you do?','Listen respectfully','Laugh at the idea','Interrupt immediately','Ignore the person'],
-        ['You make a mistake during an activity. What is helpful?','Learn from it and try again','Blame someone','Give up forever','Make fun of others'],
-        ['A group member needs help. What is a good response?','Offer help kindly','Ignore them','Make the task harder','Stop the activity'],
-        ['You need to speak in front of a group. What can help?','Prepare and practise','Avoid preparation','Rush without thinking','Refuse to communicate'],
-        ['Someone is speaking to you. What is active listening?','Paying attention','Interrupting often','Looking away and ignoring','Changing the subject'],
-        ['You disagree with a friend. What is respectful?','Explain your view politely','Shout loudly','Insult them','Refuse to listen'],
-        ['Your team completes a task. What should you do?','Appreciate everyone’s effort','Take all the credit','Blame the team','Ignore their work'],
-        ['You have many tasks. What can help?','Plan and prioritise','Do them randomly','Forget the tasks','Avoid starting'],
-        ['A new student joins your class. What is welcoming?','Say hello and include them','Leave them out','Make jokes about them','Ignore them'],
-        ['You receive helpful feedback. What can you do?','Think about how to improve','Reject everything','Get others to do the work','Stop trying']
-    ];
-    return situations.map((s,i)=>makeQuestion(`Class ${c} activity ${i+1}: ${s[0]}`,s[1],s[2],s[3],s[4]));
-}
-
-/* PROGRAM 6: DMIT / LEARNING ASSESSMENT AWARENESS */
-function dmitBank(c){
-    const questions=[
-        ['What is a learning assessment intended to do?','Help understand learning needs','Define a person forever','Guarantee future success','Replace all teaching'],
-        ['Can one assessment describe every ability a person has?','No, it is only one source of information','Yes, completely','It can predict everything','It never needs context'],
-        ['Who should explain formal assessment results?','A suitably qualified professional','A random online quiz','An unknown stranger','No one'],
-        ['What else matters when understanding a learner?','Interests, experiences and learning needs','Only one score','Only a label','Only one activity'],
-        ['Should assessment results be used as a fixed label?','No, people can learn and develop','Yes, always','They cannot change','They replace personal choice'],
-        ['What is a useful way to support a learner?','Use different teaching approaches','Use one method for everyone','Ignore questions','Avoid feedback'],
-        ['What should happen if a result is unclear?','Ask a qualified professional for clarification','Guess what it means','Share it publicly','Ignore the learner'],
-        ['Is a short online quiz the same as a full professional assessment?','No','Yes, always','It is more complete','It replaces professional advice'],
-        ['Why should personal assessment information be kept private?','To protect the learner’s privacy','To publish it everywhere','To compare classmates','To make labels'],
-        ['What is the best way to think about abilities?','They can grow with learning and practice','They are fixed forever','They depend on one test','They cannot improve']
-    ];
-    return questions.map((s,i)=>makeQuestion(`Class ${c}: ${s[0]}`,s[1],s[2],s[3],s[4]));
-}
-
-/* PROGRAM 7: EDUCATIONAL COUNSELLING */
-function counsellingBank(c){
-    const questions=[
-        ['A topic feels difficult. What is a useful next step?','Ask a teacher for help','Avoid it forever','Pretend to understand','Stop learning'],
-        ['You have a large assignment. How can you begin?','Break it into smaller tasks','Wait until the last day','Ignore the instructions','Do it randomly'],
-        ['What can a study timetable help you do?','Plan your time','Avoid all learning','Remove the need for breaks','Do everything at once'],
-        ['What is a useful revision method?','Practise recalling key ideas','Never check your understanding','Skip every difficult topic','Study with constant distractions'],
-        ['You do not understand feedback. What should you do?','Ask for clarification','Ignore it','Guess what it means','Blame someone'],
-        ['What can help you prepare for an exam?','Steady practice and revision','Only last-minute guessing','Avoiding sleep','Skipping lessons'],
-        ['What is a sensible way to handle a busy study day?','Prioritise tasks and take breaks','Do everything without a plan','Ignore deadlines','Never rest'],
-        ['Why is it useful to check your work?','To notice and correct mistakes','To make work longer','To avoid learning','To skip instructions'],
-        ['You are unsure which subject to choose. What can help?','Discuss interests and options with a teacher','Choose randomly','Follow pressure only','Avoid finding information'],
-        ['What should you do if a study plan is not working?','Review and adjust it','Never change it','Stop studying completely','Blame others']
-    ];
-    return questions.map((s,i)=>makeQuestion(`Class ${c} learning situation ${i+1}: ${s[0]}`,s[1],s[2],s[3],s[4]));
-}
-
-/* PROGRAM 8: PARENT GUIDANCE */
-function parentBank(c){
-    const questions=[
-        ['What can support a child’s learning at home?','A calm and encouraging routine','Constant pressure','Comparing children','Ignoring questions'],
-        ['A child finds a task difficult. What is helpful?','Offer encouragement and support','Criticise them','Stop them asking questions','Compare them with others'],
-        ['How can parents understand learning progress?','Talk with teachers','Guess without asking','Ignore feedback','Focus only on marks'],
-        ['Why can breaks be useful during study?','They allow time to rest','They make learning impossible','They replace all practice','They prevent concentration'],
-        ['What is a positive way to praise effort?','Recognise practice and improvement','Only praise perfect results','Compare with classmates','Ignore progress'],
-        ['What can help build a good home study routine?','A regular, realistic schedule','Constant interruptions','No quiet space','Unclear expectations'],
-        ['How should parents respond to questions?','Listen and help find answers','Dismiss every question','Make fun of mistakes','Avoid discussion'],
-        ['What is useful when a child learns at a different pace?','Give appropriate time and support','Compare them with others','Rush every activity','Stop offering help'],
-        ['What is a constructive parent-teacher conversation?','Share observations and listen','Blame each other','Avoid useful details','Discuss private matters publicly'],
-        ['What should a family celebrate?','Effort, progress and learning','Only perfect scores','Only competition results','Comparisons with others']
-    ];
-    return questions.map((s,i)=>makeQuestion(`Class ${c} family learning topic ${i+1}: ${s[0]}`,s[1],s[2],s[3],s[4]));
-}
-
-/* PROGRAM 9: CAREER COUNSELLING */
-function careerBank(c){
-    const questions=[
-        ['What is a good starting point for exploring careers?','Interests and strengths','Choosing only from trends','Following pressure','Avoiding questions'],
-        ['Why is career research useful?','It helps compare pathways','It guarantees one outcome','It removes all decisions','It replaces learning'],
-        ['What should you check about a course?','Subjects and entry requirements','Only its name','Only advertisements','Nothing at all'],
-        ['Can career interests change over time?','Yes','Never','Only once in life','Not for students'],
-        ['Who can help discuss future study options?','A trusted teacher or career adviser','An unknown online account','Nobody','Only advertisements'],
-        ['What is a useful way to explore a career?','Learn about its daily work','Choose from its title only','Ignore the requirements','Follow a rumour'],
-        ['Why are different skills useful?','They can support different pathways','They limit every choice','They replace experience','They never develop'],
-        ['What should you consider when choosing subjects?','Interests, strengths and future options','Only what friends choose','Only advertisements','Nothing about the course'],
-        ['What can help you learn about a profession?','Reliable information and conversations','Unverified rumours','Guessing from a name','Ignoring research'],
-        ['What is a sensible approach to future planning?','Explore options and ask questions','Assume there is only one path','Avoid learning about choices','Decide only under pressure']
-    ];
-    return questions.map((s,i)=>makeQuestion(`Class ${c} career exploration ${i+1}: ${s[0]}`,s[1],s[2],s[3],s[4]));
-}
-
-/* Every program has its own class-based question bank. */
+/* PROGRAM SELECTION: only Abacus and Vedic Maths enter Great Number Quest. */
 const programs=[
-    {name:'Abacus Training',description:'Number sense and calculation practice.',bank:abacusBank},
-    {name:'Vedic Mathematics',description:'Explore number patterns and calculation strategies.',bank:vedicBank},
-    {name:'Memory Enhancement',description:'Practise recall, attention and observation.',bank:memoryBank},
-    {name:'Brain Development',description:'Try reasoning, patterns and problem-solving.',bank:brainBank},
-    {name:'Personality Development',description:'Practise communication, teamwork and confidence.',bank:personalityBank},
-    {name:'DMIT Assessments',description:'Explore assessment and learning awareness.',bank:dmitBank},
-    {name:'Educational Counselling',description:'Explore study habits and learning support.',bank:counsellingBank},
-    {name:'Parent Guidance',description:'Ideas for supportive home learning routines.',bank:parentBank},
-    {name:'Career Counselling',description:'Discover interests, strengths and future pathways.',bank:careerBank}
+ {name:'Abacus Training',desc:'Mental arithmetic adventure through Number Quest.',kind:'quest'},
+ {name:'Vedic Mathematics',desc:'Explore calculation strategies through Number Quest.',kind:'quest'},
+ {name:'Memory Enhancement',desc:'Regular class-level memory practice quiz.',kind:'regular'},
+ {name:'Brain Development',desc:'Regular class-level reasoning and thinking quiz.',kind:'regular'},
+ {name:'Personality Development',desc:'Regular class-level confidence and communication quiz.',kind:'regular'},
+ {name:'DMIT Assessments',desc:'Learning and assessment awareness activities.',kind:'regular'},
+ {name:'Educational Counselling',desc:'Study habits and learning-support activities.',kind:'regular'},
+ {name:'Parent Guidance',desc:'Positive home-learning guidance activities.',kind:'regular'},
+ {name:'Career Counselling',desc:'Interests, strengths and career exploration activities.',kind:'regular'}
 ];
-
-let chosenStandard=0;
-let chosenProgram=null;
-let activeQuestions=[];
-let quizSubmitted=false;
-
+let selectedClass=0,regularProgram=0,regularQuestions=[],regularDone=false;
 function confirmStandard(){
-    const value=Number(document.getElementById('studentStandard').value);
-    const notice=document.getElementById('standardNotice');
-
-    if(!value||value<1||value>12){
-        notice.textContent='Please select the student’s class standard first.';
-        notice.className='notice error';
-        return;
-    }
-
-    chosenStandard=value;
-    notice.textContent='Class '+value+' selected. Now choose a program.';
-    notice.className='notice success';
-
-    document.getElementById('selectedClassHeading').textContent='Step 2 — Choose a Program (Class '+value+')';
-    document.getElementById('programPanel').classList.remove('hidden');
-    document.getElementById('quizPanel').classList.add('hidden');
-
-    renderPrograms();
-    document.getElementById('programPanel').scrollIntoView({behavior:'smooth',block:'start'});
+ const c=Number(document.getElementById('studentStandard').value),n=document.getElementById('standardNotice');
+ if(!c){n.textContent='Please select the student’s class first.';n.className='notice error';return}
+ selectedClass=c;n.textContent='Class '+c+' selected. Choose a program.';n.className='notice success';
+ document.getElementById('selectedClassHeading').textContent='Step 2 — Choose a Program (Class '+c+')';
+ document.getElementById('programPanel').classList.remove('hidden');document.getElementById('regularQuizPanel').classList.add('hidden');
+ const grid=document.getElementById('programGrid');grid.innerHTML='';
+ programs.forEach((p,i)=>{const b=document.createElement('button');b.className='program-option';const strong=document.createElement('strong');strong.textContent=p.name;const small=document.createElement('small');small.textContent=p.desc;b.append(strong,small);b.onclick=()=>p.kind==='quest'?startNumberQuest(i):startRegularQuiz(i);grid.appendChild(b)});
+ document.getElementById('programPanel').scrollIntoView({behavior:'smooth'});
 }
+function backToProgramList(){document.getElementById('regularQuizPanel').classList.add('hidden');document.getElementById('programPanel').classList.remove('hidden')}
+function returnToPrograms(){openPage('programs');if(selectedClass){document.getElementById('studentStandard').value=selectedClass;confirmStandard()}}
+function makeQ(q,a,b,c,d){let opts=[String(a),String(b),String(c),String(d)];for(let i=opts.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[opts[i],opts[j]]=[opts[j],opts[i]]}return {q,opts,ans:opts.indexOf(String(a))}}
+function shuffle(a){let x=[...a];for(let i=x.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
 
-function renderPrograms(){
-    const grid=document.getElementById('programGrid');
-    grid.innerHTML='';
-
-    programs.forEach((program,index)=>{
-        const button=document.createElement('button');
-        button.className='program-option';
-
-        const name=document.createElement('strong');
-        name.textContent=program.name;
-
-        const description=document.createElement('small');
-        description.textContent=program.description;
-
-        button.append(name,description);
-        button.addEventListener('click',()=>startQuiz(index));
-        grid.appendChild(button);
-    });
+/* Regular quiz banks for the other seven programs. */
+const regularPrompts={
+ 'Memory Enhancement':[
+  ['Which word is repeated: LAMP, TREE, STAR, TREE?','TREE','LAMP','STAR','MOON'],
+  ['Which one is a fruit?','MANGO','CHAIR','PENCIL','SHOE'],
+  ['Remember this order: red, blue, green. What is second?','Blue','Red','Green','Yellow'],
+  ['Which pair are both animals?','Tiger and deer','Book and pen','Cup and plate','Rose and chair'],
+  ['Which number comes after 18?','19','17','20','16'],
+  ['Which word is different?','Table','Apple','Mango','Banana'],
+  ['What should you do to remember instructions?','Pay attention','Ignore them','Talk over them','Rush away'],
+  ['Which shape has three sides?','Triangle','Square','Circle','Rectangle'],
+  ['Which is the opposite of hot?','Cold','Warm','Bright','Fast'],
+  ['Which item is used for writing?','Pencil','Plate','Ball','Spoon']],
+ 'Brain Development':[
+  ['Complete the pattern: 2, 4, 6, ?','8','7','9','10'],
+  ['Which one does not belong?','Carrot','Apple','Mango','Banana'],
+  ['If today is Monday, what day is tomorrow?','Tuesday','Sunday','Wednesday','Friday'],
+  ['Which shape has four equal sides?','Square','Triangle','Circle','Oval'],
+  ['What comes next: A, B, C, ?','D','E','A','Z'],
+  ['Which is the largest number?','Class-level comparison','A smaller number','The same number','Cannot tell'],
+  ['A task has three steps. What is helpful?','Do them in order','Skip all steps','Guess randomly','Stop immediately'],
+  ['Which object is used to measure time?','Clock','Pillow','Plate','Brush'],
+  ['What is a good way to solve a puzzle?','Look for clues','Ignore the clues','Choose randomly','Hide the pieces'],
+  ['Which pair are opposites?','Up and down','Up and tall','Fast and quick','Small and tiny']],
+ 'Personality Development':[
+  ['A classmate has a different idea. What should you do?','Listen respectfully','Laugh at the idea','Interrupt','Ignore them'],
+  ['You make a mistake. What is helpful?','Learn and try again','Blame someone','Give up','Hide your work'],
+  ['A group member needs help. What is a good response?','Offer help kindly','Ignore them','Make fun','Walk away'],
+  ['You need to speak to a group. What can help?','Prepare and practise','Rush without thinking','Avoid preparation','Shout'],
+  ['What is active listening?','Paying attention','Interrupting','Ignoring','Changing the topic'],
+  ['You disagree with a friend. What is respectful?','Explain politely','Shout','Insult','Refuse to listen'],
+  ['Your team completes a task. What should you do?','Appreciate everyone','Take all credit','Blame the team','Ignore them'],
+  ['You have many tasks. What can help?','Plan and prioritise','Do them randomly','Forget them','Avoid starting'],
+  ['A new student joins. What is welcoming?','Say hello','Leave them out','Mock them','Ignore them'],
+  ['You receive feedback. What can you do?','Think how to improve','Reject all feedback','Stop trying','Blame others']],
+ 'DMIT Assessments':[
+  ['What is a learning assessment intended to do?','Help understand learning needs','Define a person forever','Guarantee success','Replace teaching'],
+  ['Can one assessment describe every ability?','No, it is one source of information','Yes, completely','It predicts everything','It needs no context'],
+  ['Who should explain formal assessment results?','A qualified professional','A random quiz','An unknown stranger','No one'],
+  ['What else matters when understanding a learner?','Interests and learning needs','Only one score','Only a label','Only one test'],
+  ['Should results be used as a fixed label?','No, people can learn and develop','Yes, always','They cannot change','They replace choice'],
+  ['What supports a learner?','Different teaching approaches','One method for everyone','Ignoring questions','No feedback'],
+  ['What if a result is unclear?','Ask a qualified professional','Guess','Publish it','Ignore the learner'],
+  ['Is a short online quiz a full assessment?','No','Yes, always','It is more complete','It replaces advice'],
+  ['Why keep assessment information private?','To protect privacy','To publish it','To compare classmates','To label people'],
+  ['How should we think about abilities?','They can grow','They are fixed forever','One test decides them','They cannot improve']],
+ 'Educational Counselling':[
+  ['A topic feels difficult. What is useful?','Ask a teacher for help','Avoid it forever','Pretend to understand','Stop learning'],
+  ['How can you begin a large assignment?','Break it into smaller tasks','Wait until the last day','Ignore instructions','Do it randomly'],
+  ['What can a timetable help you do?','Plan your time','Avoid learning','Remove breaks','Do everything at once'],
+  ['What is a useful revision method?','Practise recalling ideas','Never check understanding','Skip every topic','Stay distracted'],
+  ['You do not understand feedback. What should you do?','Ask for clarification','Ignore it','Guess','Blame someone'],
+  ['What can help exam preparation?','Steady practice and revision','Last-minute guessing','Avoiding rest','Skipping lessons'],
+  ['How to handle a busy study day?','Prioritise and take breaks','Do everything at once','Ignore deadlines','Never rest'],
+  ['Why check your work?','Notice and correct mistakes','Make it longer','Avoid learning','Skip instructions'],
+  ['Unsure which subject to choose?','Discuss options with a teacher','Choose randomly','Follow pressure only','Avoid information'],
+  ['A study plan is not working. What now?','Review and adjust it','Never change it','Stop learning','Blame others']],
+ 'Parent Guidance':[
+  ['What supports learning at home?','An encouraging routine','Constant pressure','Comparisons','Ignoring questions'],
+  ['A child finds a task difficult. What is helpful?','Offer support','Criticise them','Stop questions','Compare them'],
+  ['How can parents understand progress?','Talk with teachers','Guess','Ignore feedback','Only focus on marks'],
+  ['Why are study breaks useful?','They allow rest','They prevent learning','They replace practice','They stop focus'],
+  ['How to praise effort?','Recognise practice and improvement','Only praise perfect results','Compare children','Ignore progress'],
+  ['What helps a home study routine?','A realistic schedule','Constant interruptions','No quiet space','Unclear expectations'],
+  ['How should parents respond to questions?','Listen and help find answers','Dismiss questions','Mock mistakes','Avoid discussion'],
+  ['What if a child learns at a different pace?','Give time and support','Compare them','Rush every task','Stop helping'],
+  ['What is constructive parent-teacher communication?','Share observations and listen','Blame each other','Avoid details','Discuss publicly'],
+  ['What should families celebrate?','Effort and progress','Only perfect scores','Only competition wins','Comparisons']],
+ 'Career Counselling':[
+  ['What is a good starting point for exploring careers?','Interests and strengths','Only trends','Pressure','Avoiding questions'],
+  ['Why is career research useful?','It helps compare pathways','It guarantees one outcome','It removes choices','It replaces learning'],
+  ['What should you check about a course?','Subjects and entry requirements','Only its name','Only adverts','Nothing'],
+  ['Can career interests change?','Yes','Never','Only once','Not for students'],
+  ['Who can discuss study options?','A trusted teacher or career adviser','An unknown account','Nobody','Only adverts'],
+  ['How to explore a career?','Learn about its daily work','Choose by title only','Ignore requirements','Follow rumours'],
+  ['Why are different skills useful?','They support different pathways','They limit choices','They replace experience','They never develop'],
+  ['What to consider when choosing subjects?','Interests and future options','Only friends’ choices','Only adverts','Nothing'],
+  ['How to learn about a profession?','Reliable information and conversations','Rumours','Guessing','No research'],
+  ['What is sensible future planning?','Explore options and ask questions','Assume one path','Avoid information','Decide under pressure']]
+};
+function regularBank(program,c){
+ const prompts=regularPrompts[program];return prompts.map((p,i)=>{
+  // Add a class-level context label while retaining the original non-maths activity style.
+  const q=`Class ${c} • ${p[0]}`;
+  return makeQ(q,p[1],p[2],p[3],p[4]);
+ });
 }
-
-function startQuiz(index){
-    if(!chosenStandard){
-        alert('Please select the class standard first.');
-        return;
-    }
-
-    chosenProgram=index;
-
-    // Build the 10 questions for the selected program AND class.
-    const tenQuestions=programs[index].bank(chosenStandard);
-
-    // Randomly choose five different questions from the ten.
-    activeQuestions=shuffleArray(tenQuestions).slice(0,5);
-
-    quizSubmitted=false;
-
-    document.getElementById('programPanel').classList.add('hidden');
-    document.getElementById('quizPanel').classList.remove('hidden');
-    document.getElementById('quizTitle').textContent=programs[index].name;
-    document.getElementById('quizLevel').textContent=
-        'Class '+chosenStandard+' • Random 5 questions from a 10-question bank';
-
-    document.getElementById('quizResult').textContent='';
-    document.getElementById('retryBtn').classList.add('hidden');
-    document.getElementById('submitQuizBtn').classList.remove('hidden');
-
-    const area=document.getElementById('questionArea');
-    area.innerHTML='';
-
-    activeQuestions.forEach((item,questionIndex)=>{
-        const wrapper=document.createElement('div');
-        wrapper.className='question';
-
-        const heading=document.createElement('h4');
-        heading.textContent=(questionIndex+1)+'. '+item.question;
-        wrapper.appendChild(heading);
-
-        item.options.forEach((option,optionIndex)=>{
-            const label=document.createElement('label');
-            label.className='answer-option';
-
-            const radio=document.createElement('input');
-            radio.type='radio';
-            radio.name='question'+questionIndex;
-            radio.value=optionIndex;
-
-            label.append(radio,document.createTextNode(option));
-            wrapper.appendChild(label);
-        });
-
-        area.appendChild(wrapper);
-    });
-
-    document.getElementById('quizPanel').scrollIntoView({behavior:'smooth',block:'start'});
+function startRegularQuiz(index){
+ regularProgram=index;regularDone=false;regularQuestions=shuffle(regularBank(programs[index].name,selectedClass)).slice(0,5);
+ document.getElementById('programPanel').classList.add('hidden');document.getElementById('regularQuizPanel').classList.remove('hidden');
+ document.getElementById('regularQuizTitle').textContent=programs[index].name;
+ document.getElementById('regularQuizLevel').textContent=`Class ${selectedClass} • 5 questions selected from this program's practice set`;
+ document.getElementById('regularResult').textContent='';document.getElementById('regularRetry').classList.add('hidden');document.getElementById('regularSubmit').classList.remove('hidden');
+ const area=document.getElementById('regularQuestionArea');area.innerHTML='';
+ regularQuestions.forEach((q,i)=>{const box=document.createElement('div');box.className='question';const h=document.createElement('h4');h.textContent=`${i+1}. ${q.q}`;box.appendChild(h);q.opts.forEach((o,j)=>{const l=document.createElement('label');l.className='answer-option';const r=document.createElement('input');r.type='radio';r.name='rq'+i;r.value=j;l.append(r,document.createTextNode(o));box.appendChild(l)});area.appendChild(box)});
+ document.getElementById('regularQuizPanel').scrollIntoView({behavior:'smooth'});
 }
+function submitRegularQuiz(){if(regularDone)return;let score=0,missing=0;regularQuestions.forEach((q,i)=>{const a=document.querySelector(`input[name="rq${i}"]:checked`);if(!a)missing++;else if(+a.value===q.ans)score++});const out=document.getElementById('regularResult');if(missing){out.textContent='Please answer all five questions.';out.className='notice error';return}regularDone=true;out.textContent=`Your score: ${score}/5. Great effort! Keep learning and practising.`;out.className='notice success';document.querySelectorAll('#regularQuestionArea input').forEach(x=>x.disabled=true);document.getElementById('regularSubmit').classList.add('hidden');document.getElementById('regularRetry').classList.remove('hidden')}
+function retryRegularQuiz(){startRegularQuiz(regularProgram)}
 
-function submitQuiz(){
-    if(quizSubmitted)return;
-
-    let score=0;
-    let unanswered=0;
-
-    activeQuestions.forEach((item,index)=>{
-        const selected=document.querySelector('input[name="question'+index+'"]:checked');
-        if(!selected) unanswered++;
-        else if(Number(selected.value)===item.answer) score++;
-    });
-
-    if(unanswered>0){
-        document.getElementById('quizResult').textContent='Please answer all five questions before submitting.';
-        document.getElementById('quizResult').className='notice error';
-        return;
-    }
-
-    quizSubmitted=true;
-
-    document.getElementById('quizResult').textContent=
-        'Your score: '+score+' / 5. Great effort! Keep practising and learning.';
-    document.getElementById('quizResult').className='notice success';
-
-    // Lock the answers after submission.
-    document.querySelectorAll('#questionArea input').forEach(input=>input.disabled=true);
-
-    document.getElementById('submitQuizBtn').classList.add('hidden');
-    document.getElementById('retryBtn').classList.remove('hidden');
+/* GREAT NUMBER QUEST DATA */
+const destinations=[
+ ['🌱','Number Garden','Number Explorer'],['🌻','Counting Valley','Counting Champion'],['🌳','Forest of Addition','Addition Champion'],
+ ['🌈','Rainbow Road','Subtraction Star'],['🧩','Puzzle Village','Puzzle Master'],['🌉','Friendship Bridge','Calculation Builder'],
+ ['🏞️','River of Numbers','Number Navigator'],['⚡','Speed Trail','Speed Builder'],['⭐','Star Path','Star Solver'],
+ ['🏰','Castle of Champions','Castle Champion'],['🌋','Volcano Quest','Volcano Victor'],['🚀','Rocket Trail','Rocket Rider'],
+ ['🌍','World of Numbers','Number Hero'],['💎','Diamond Valley','Diamond Thinker'],['👑','Hall of Masters','Hall of Masters Champion']
+];
+const STORAGE_KEY='svkGreatNumberQuest_v1';
+let questProfile=null,questState=null,currentDestination=0,currentDestinationQuestions=[],destinationSubmitted=false,selectedAvatar='👦';
+function loadQuestState(){try{const raw=localStorage.getItem(STORAGE_KEY);return raw?JSON.parse(raw):null}catch(e){return null}}
+function saveQuestState(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify({profile:questProfile,state:questState}))}catch(e){console.warn('Progress could not be saved in this browser.')}}
+function startNumberQuest(programIndex){
+ if(!selectedClass){alert('Please select the class first.');return}
+ openPage('numberQuest');
+ document.getElementById('questRegistration').classList.add('hidden');
+ document.getElementById('questDashboard').classList.add('hidden');
+ document.getElementById('destinationQuiz').classList.add('hidden');
+ const saved=loadQuestState();
+ if(saved&&saved.profile&&saved.state&&saved.profile.studentClass===selectedClass){
+  questProfile=saved.profile;questState=saved.state;showQuestDashboard();
+ }else{
+  document.getElementById('questRegistration').classList.remove('hidden');
+ }
 }
-
-function retryQuiz(){
-    if(chosenProgram!==null){
-        // Generate a fresh random selection of five from the same bank.
-        startQuiz(chosenProgram);
-    }
+function showQuestRegistration(){document.getElementById('questRegistration').classList.remove('hidden');document.getElementById('questRegistration').scrollIntoView({behavior:'smooth'})}
+function selectAvatar(button){document.querySelectorAll('.avatar-choice').forEach(b=>b.classList.remove('selected'));button.classList.add('selected');selectedAvatar=button.dataset.avatar}
+function createQuestProfile(){
+ const name=document.getElementById('questStudentName').value.trim(),notice=document.getElementById('registrationNotice');
+ if(!name){notice.textContent='Please enter a player name to begin your adventure.';notice.className='notice error';return}
+ questProfile={name,studentClass:selectedClass,avatar:selectedAvatar};
+ questState={completed:[],stars:0,questionsSolved:0,badges:[],bestScore:0,attempts:{},lastScore:0};
+ saveQuestState();showQuestDashboard();
 }
-
-function backToPrograms(){
-    document.getElementById('quizPanel').classList.add('hidden');
-    document.getElementById('programPanel').classList.remove('hidden');
-    document.getElementById('programPanel').scrollIntoView({behavior:'smooth',block:'start'});
+function showQuestDashboard(){
+ document.getElementById('questRegistration').classList.add('hidden');document.getElementById('destinationQuiz').classList.add('hidden');document.getElementById('questDashboard').classList.remove('hidden');
+ document.getElementById('questWelcome').textContent=`${questProfile.avatar} Welcome, ${questProfile.name}! — Class ${questProfile.studentClass}`;
+ const done=questState.completed.length,percent=Math.round(done/15*100);
+ document.getElementById('questStats').innerHTML=`<div class="stat"><strong>${done}/15</strong><span>Destinations completed</span></div><div class="stat"><strong>${questState.questionsSolved}</strong><span>Questions attempted</span></div><div class="stat"><strong>${questState.stars}</strong><span>Stars earned</span></div><div class="stat"><strong>${questState.bestScore}%</strong><span>Best score</span></div>`;
+ document.getElementById('questProgress').style.width=percent+'%';document.getElementById('questProgressText').textContent=`${percent}% journey completed`;
+ document.getElementById('questBadges').innerHTML=questState.badges.length?questState.badges.map(b=>`<span class="badge-chip">🏅 ${escapeHTML(b)}</span>`).join(''):'<span class="notice">Your first badge is waiting to be earned!</span>';
+ renderDestinationMap();
 }
-
-/* ---------------- CONTACT FORM DEMO ---------------- */
-
-document.getElementById('contactForm').addEventListener('submit',function(event){
-    event.preventDefault();
-    document.getElementById('contactNotice').textContent=
-        'The form layout is working, but enquiries are not saved or sent yet. We will connect a secure database before collecting real student details.';
-    document.getElementById('contactNotice').className='notice success';
-});
-
-/* ---------------- UPI COPY ---------------- */
-
-function copyUPI(){
-    const upi=document.getElementById('upiText').textContent.trim();
-    const notice=document.getElementById('upiNotice');
-
-    if(upi==='YOUR-UPI-ID@BANK'){
-        notice.textContent='The official UPI ID has not been added yet.';
-        return;
-    }
-
-    if(navigator.clipboard&&window.isSecureContext){
-        navigator.clipboard.writeText(upi)
-        .then(()=>notice.textContent='UPI ID copied.')
-        .catch(()=>notice.textContent='Please copy the UPI ID manually.');
-    }else{
-        notice.textContent='Please copy the UPI ID manually.';
-    }
+function renderDestinationMap(){
+ const map=document.getElementById('destinationMap');map.innerHTML='';
+ const next=questState.completed.length;
+ destinations.forEach((d,i)=>{
+  const unlocked=i===0||questState.completed.includes(i-1);
+  const done=questState.completed.includes(i);
+  const spots=[[20.8,74],[35.3,74],[50.0,75],[65.6,70],[81.0,72],[76.5,60],[41.5,56],[52.0,48],[68.0,47],[32.0,46],[40.0,34],[52.5,30],[66.0,28],[80.0,40],[82.0,27]];
+  const b=document.createElement('button');b.className='destination'+(done?' done':'')+(i===next&&!done?' current':'');b.style.setProperty('--x',spots[i][0]+'%');b.style.setProperty('--y',spots[i][1]+'%');b.setAttribute('aria-label',`Level ${i+1}: ${d[1]}${unlocked?' — unlocked':' — locked'}`);b.title=`Level ${i+1}: ${d[1]}${unlocked?' — tap to play':' — locked'}`;b.disabled=!unlocked;
+  const isCurrent = i===next && !done;
+  b.innerHTML=`<span class="dest-status">${done?'⭐':unlocked?'🔓':'🔒'}</span><span class="dest-emoji">${d[0]}</span><strong>LEVEL ${i+1}</strong><small>${d[1]}</small>${isCurrent?`<small style="font-size:18px">${questProfile.avatar} YOU</small><small>▶ PLAY</small>`:''}${done?'<small>✓ CLEARED</small>':''}`;
+  if(isCurrent){b.title='Your current level — tap to play';}
+  b.onclick=()=>openDestination(i);map.appendChild(b);
+ });
 }
+function showParentSummary(){const done=questState.completed.length;document.getElementById('parentSummary').textContent=`Student: ${questProfile.name} | Class: ${questProfile.studentClass} | Completed: ${done}/15 | Questions attempted: ${questState.questionsSolved} | Stars: ${questState.stars} | Best score: ${questState.bestScore}%. This is browser-local demo data, not a secure parent account.`}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
+
+/* Create 100 arithmetic questions per destination; randomly show 25. */
+function makeArithmeticBank(destinationIndex){
+ const bank=[],seen=new Set(),level=destinationIndex+1;
+ while(bank.length<100){
+  let a,b,c,d,expression,answer;
+  if(level<=3){
+   a=1+Math.floor(Math.random()*9);b=1+Math.floor(Math.random()*9);c=1+Math.floor(Math.random()*5);
+   const sign=Math.random()<.5?'+':'-';
+   expression=`${a} ${sign} ${b} + ${c}`;
+   answer=sign==='+'?a+b+c:a-b+c;
+  }else if(level<=6){
+   a=10+Math.floor(Math.random()*40);b=5+Math.floor(Math.random()*25);c=1+Math.floor(Math.random()*15);
+   const sign=Math.random()<.5?'+':'-';
+   expression=`${a} ${sign} ${b} + ${c}`;
+   answer=sign==='+'?a+b+c:a-b+c;
+  }else if(level<=10){
+   a=12+Math.floor(Math.random()*88);b=2+Math.floor(Math.random()*18);c=5+Math.floor(Math.random()*45);d=2+Math.floor(Math.random()*9);
+   const type=Math.floor(Math.random()*3);
+   if(type===0){expression=`${a} + ${b} × ${d} - ${c}`;answer=a+b*d-c}
+   else if(type===1){expression=`${a} - ${b} + ${c} + ${d}`;answer=a-b+c+d}
+   else{expression=`${a} + ${c} - ${b} × ${d}`;answer=a+c-b*d}
+  }else{
+   a=20+Math.floor(Math.random()*180);b=2+Math.floor(Math.random()*18);c=10+Math.floor(Math.random()*90);d=2+Math.floor(Math.random()*12);
+   const type=Math.floor(Math.random()*4);
+   if(type===0){expression=`${a} × ${b} + ${c}`;answer=a*b+c}
+   else if(type===1){const product=b*d;expression=`${product} ÷ ${b} + ${a}`;answer=d+a}
+   else if(type===2){expression=`${a} + ${b} × ${d} - ${c}`;answer=a+b*d-c}
+   else{expression=`${a} × ${b} - ${c} × ${d}`;answer=a*b-c*d}
+  }
+  if(!Number.isInteger(answer)||answer<0)continue;
+  const key=expression+'='+answer;if(seen.has(key))continue;seen.add(key);
+  const opts=new Set([answer]);
+  while(opts.size<4){const spread=Math.max(3,Math.ceil(Math.abs(answer)*.12));let wrong=answer+(Math.floor(Math.random()*(spread*2+1))-spread);if(wrong!==answer&&wrong>=0)opts.add(wrong)}
+  const shuffled=shuffle([...opts].map(String));
+  bank.push({q:`Solve: ${expression} = ?`,opts:shuffled,ans:shuffled.indexOf(String(answer))});
+ }
+ return bank;
+}
+function difficultyName(i){if(i<3)return'Single-digit arithmetic';if(i<6)return'Small two-digit numbers';if(i<10)return'Longer calculations';return'Advanced mental arithmetic'}
+function openDestination(i){
+ currentDestination=i;destinationSubmitted=false;
+ const bank=makeArithmeticBank(i);currentDestinationQuestions=shuffle(bank).slice(0,25);
+ document.getElementById('questDashboard').classList.add('hidden');document.getElementById('destinationQuiz').classList.remove('hidden');
+ document.getElementById('destinationHeading').textContent=`${destinations[i][0]} ${destinations[i][1]}`;
+ document.getElementById('destinationInstructions').textContent='Answer all 25 questions. Your question order and answer options are shuffled for this attempt.';
+ document.getElementById('questionCounter').textContent='25';document.getElementById('difficultyLabel').textContent=difficultyName(i);document.getElementById('quizDestinationNumber').textContent=`${i+1} / 15`;
+ document.getElementById('destinationResult').classList.add('hidden');document.getElementById('questSubmit').classList.remove('hidden');
+ const area=document.getElementById('questQuestionArea');area.innerHTML='';
+ currentDestinationQuestions.forEach((q,qi)=>{const box=document.createElement('div');box.className='question';const h=document.createElement('h4');h.textContent=`${qi+1}. ${q.q}`;box.appendChild(h);q.opts.forEach((o,oi)=>{const l=document.createElement('label');l.className='answer-option';const r=document.createElement('input');r.type='radio';r.name='nq'+qi;r.value=oi;l.append(r,document.createTextNode(o));box.appendChild(l)});area.appendChild(box)});
+ document.getElementById('destinationQuiz').scrollIntoView({behavior:'smooth'});
+}
+function submitDestination(){
+ if(destinationSubmitted)return;
+ let score=0,missing=0;
+ currentDestinationQuestions.forEach((q,i)=>{const a=document.querySelector(`input[name="nq${i}"]:checked`);if(!a)missing++;else if(+a.value===q.ans)score++});
+ const result=document.getElementById('destinationResult');
+ if(missing){result.classList.remove('hidden');result.textContent=`Please answer all questions. ${missing} still unanswered.`;result.className='panel notice error';return}
+ destinationSubmitted=true;const percent=Math.round(score/25*100),stars=percent>=80?3:percent>=60?2:1;
+ questState.questionsSolved+=25;questState.lastScore=percent;questState.bestScore=Math.max(questState.bestScore,percent);questState.stars+=stars;questState.attempts[currentDestination]=(questState.attempts[currentDestination]||0)+1;
+ let message,badge='';
+ if(stars===3){
+  message=`🏆 Excellent, ${escapeHTML(questProfile.name)}! You scored ${percent}%. You have unlocked the next destination. Keep shining!`;
+  if(!questState.completed.includes(currentDestination))questState.completed.push(currentDestination);
+  badge=destinations[currentDestination][2];if(!questState.badges.includes(badge))questState.badges.push(badge);
+ }else if(stars===2){message=`🌟 Well done! You scored ${percent}%. You are getting closer. Practise a little more and try again to unlock the next adventure.`}
+ else{message=`🌱 Great start, Explorer! You scored ${percent}%. Every expert was once a beginner. Practise a little more and try again.`}
+ const starText='⭐'.repeat(stars);
+ result.classList.remove('hidden');result.innerHTML=`<h3>${starText} ${percent>=80?'Destination Completed!':'Adventure Results'}</h3><p><strong>Score: ${score}/25 (${percent}%)</strong></p><p>${message}</p>${badge?`<p class="notice success">🏅 New badge earned: ${escapeHTML(badge)}</p>`:''}<p class="notice">You can reattempt this destination at any time. ${percent>=80?'The next destination is now unlocked.':'You need 80% or above to unlock the next destination.'}</p><button class="primary-btn" onclick="backToMap()">Return to Journey Map</button><button class="secondary-btn" onclick="openDestination(${currentDestination})">Try Again</button>`;
+ document.querySelectorAll('#questQuestionArea input').forEach(x=>x.disabled=true);document.getElementById('questSubmit').classList.add('hidden');
+ saveQuestState();
+}
+function backToMap(){document.getElementById('destinationQuiz').classList.add('hidden');showQuestDashboard();document.getElementById('questDashboard').scrollIntoView({behavior:'smooth'})}
+
+/* CONTACT AND PAYMENT PLACEHOLDERS */
+document.getElementById('contactForm').addEventListener('submit',e=>{e.preventDefault();const n=document.getElementById('contactNotice');n.textContent='This form is a front-end demo only. No information has been sent or stored. A secure backend must be connected before real enquiries are collected.';n.className='notice success'});
+function copyUPI(){const upi=document.getElementById('upiText').textContent.trim(),n=document.getElementById('upiNotice');if(upi==='YOUR-UPI-ID@BANK'){n.textContent='The official UPI ID has not been added yet.';return}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(upi).then(()=>n.textContent='UPI ID copied.').catch(()=>n.textContent='Please copy the UPI ID manually.')}else n.textContent='Please copy the UPI ID manually.'}
 </script>
-
 </body>
 </html>
