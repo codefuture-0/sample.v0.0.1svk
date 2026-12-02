@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#030713">
+<title>Welcome | Saandeepani Vidya Kendram</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --gold: #f5d27b;
+    --gold-dark: #a97522;
+    --blue: #49c5ff;
+    --night: #030713;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+    min-height: 100%;
+    width: 100%;
+}
+body {
+    min-height: 100vh;
+    position: relative;
+    display: grid;
+    place-items: center;
+    padding: 28px 18px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    isolation: isolate;
+    color: #fff;
+    font-family: 'Outfit', sans-serif;
+    background:
+      radial-gradient(ellipse at 50% 44%, #173c67 0%, #0b1c36 38%, #030713 82%);
+}
+
+/* Cinematic moving atmosphere */
+.aurora, .aurora::before, .aurora::after {
+    position: fixed;
+    inset: -35%;
+    content: "";
+    pointer-events: none;
+    z-index: -3;
+}
+.aurora {
+    opacity: .62;
+    filter: blur(48px);
+    background: conic-gradient(from 15deg,
+      transparent 0 10%, #087bff55 17%, transparent 26%,
+      #f3bd4b44 37%, transparent 47%,
+      #39d7ff44 59%, transparent 70%,
+      #925bff33 81%, transparent 92%);
+    animation: auroraRotate 24s linear infinite;
+}
+.aurora::before {
+    background: radial-gradient(ellipse at 50% 50%,
+      transparent 0 20%, #1ba9ff22 35%, transparent 60%);
+    animation: breathe 6s ease-in-out infinite;
+}
+.aurora::after {
+    background: radial-gradient(ellipse at 50% 50%,
+      transparent 0 32%, #e4b34a20 46%, transparent 66%);
+    animation: breathe 8s ease-in-out -3s infinite reverse;
+}
+
+/* Soft cinematic beams */
+.light-beams {
+    position: fixed;
+    inset: -30% -60%;
+    z-index: -1;
+    pointer-events: none;
+    opacity: .45;
+    background: linear-gradient(108deg,
+      transparent 42%, #ffffff08 47%, #70d9ff1c 49%,
+      #fff0bd25 50%, #ffffff08 53%, transparent 59%);
+    transform: translateX(-45%) rotate(-8deg);
+    animation: beamSweep 12s ease-in-out infinite;
+}
+.vignette {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse at center, transparent 35%, #01040dbb 100%),
+      linear-gradient(180deg, #02061266, transparent 25%, transparent 75%, #02061299);
+}
+
+/* Portal behind the welcome panel */
+.portal {
+    position: fixed;
+    z-index: -2;
+    width: min(105vw, 950px);
+    aspect-ratio: 1;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%) scale(.78);
+    opacity: 0;
+    pointer-events: none;
+    animation: portalAppear 2s cubic-bezier(.16,1,.3,1) .15s forwards;
+}
+.portal-core {
+    position: absolute;
+    inset: 15%;
+    border-radius: 50%;
+    background: radial-gradient(circle, #49c5ff30 0 20%, #1768b633 42%, transparent 72%);
+    box-shadow: 0 0 65px #168dff55, inset 0 0 60px #4acaff44;
+    animation: portalPulse 5s ease-in-out infinite;
+}
+.portal-ring {
+    position: absolute;
+    border: 2px solid transparent;
+    border-radius: 50%;
+}
+.portal-ring.a {
+    inset: 5%;
+    border-top-color: #53d1ff;
+    border-right-color: #4a9dff88;
+    border-bottom-color: #f5d27b;
+    box-shadow: 0 0 22px #32baff66, inset 0 0 20px #e4b64e33;
+    animation: spin 22s linear infinite;
+}
+.portal-ring.b {
+    inset: 0;
+    border-width: 1px;
+    border-left-color: #f5d27b;
+    border-bottom-color: #d8efff;
+    box-shadow: 0 0 24px #d6ad5477;
+    animation: spinBack 30s linear infinite;
+}
+.portal-ring.c {
+    inset: 18%;
+    border-width: 3px;
+    border-left-color: #2cc7ff;
+    border-top-color: #f5d27b;
+    filter: drop-shadow(0 0 10px #32baff);
+    animation: spin 15s linear infinite;
+}
+
+/* Floating glints */
+.stars { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.stars i {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: var(--s);
+    height: var(--s);
+    border-radius: 50%;
+    background: var(--c);
+    box-shadow: 0 0 12px 3px var(--c);
+    opacity: 0;
+    animation: twinkle var(--d) ease-in-out var(--delay) infinite;
+}
+
+/* Main glass-and-metal welcome panel */
+.container {
+    position: relative;
+    z-index: 2;
+    width: min(100%, 870px);
+    padding: clamp(34px, 6vw, 64px) clamp(22px, 5vw, 52px);
+    text-align: center;
+    border: 1px solid transparent;
+    border-radius: 28px;
+    background:
+      linear-gradient(145deg, rgba(10, 28, 53, .94), rgba(4, 13, 29, .96)) padding-box,
+      linear-gradient(125deg, #fff0b5, #a97522, #54cfff, #d9efff, #a97522) border-box;
+    box-shadow:
+      0 24px 90px #0009,
+      0 0 22px #d6ad5440,
+      0 0 55px #168dff2c,
+      inset 0 0 35px #e7bd4b0b;
+    backdrop-filter: blur(16px);
+    opacity: 0;
+    transform: translateY(35px) scale(.96);
+    animation: panelReveal 1.35s cubic-bezier(.16,1,.3,1) .35s forwards,
+               panelGlow 5s ease-in-out 2s infinite alternate;
+}
+.container::before {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border: 1px solid #f2d17b35;
+    border-radius: 21px;
+    pointer-events: none;
+}
+.container::after {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 12%;
+    width: 76%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #fff2c7, #56cfff, #fff2c7, transparent);
+    box-shadow: 0 0 16px #56cfff;
+}
+
+.small-title {
+    color: #78caff;
+    letter-spacing: .42em;
+    font-size: clamp(10px, 1.5vw, 14px);
+    margin-bottom: 18px;
+    text-transform: uppercase;
+    font-weight: 600;
+    text-shadow: 0 0 16px #4dbbff99;
+    opacity: 0;
+    animation: textRise .9s ease 1.05s forwards;
+}
+h1 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(36px, 6vw, 68px);
+    line-height: 1.05;
+    font-weight: 700;
+    letter-spacing: .015em;
+    margin: 0 auto 24px;
+    background: linear-gradient(112deg,
+      #fff9dc 0%, #e7b84f 18%, #fff2bd 33%,
+      #a8e7ff 49%, #238ed4 63%, #f7d879 82%, #fff8d9 100%);
+    background-size: 260% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 16px #269de766);
+    opacity: 0;
+    transform: scale(.88);
+    animation: titleReveal 1.2s cubic-bezier(.16,1,.3,1) 1.3s forwards,
+               titleShine 6s linear 2.8s infinite;
+}
+.divider {
+    width: min(150px, 35%);
+    height: 3px;
+    margin: 0 auto 27px;
+    border-radius: 99px;
+    background: linear-gradient(90deg, transparent, #d9aa45, #40b7ff, #d9aa45, transparent);
+    box-shadow: 0 0 18px #e6b84d, 0 0 30px #42baff66;
+    transform: scaleX(0);
+    animation: dividerOpen 1s ease 2.05s forwards;
+}
+.description {
+    max-width: 700px;
+    margin: auto;
+    color: #e2edff;
+    font-size: clamp(15px, 2vw, 19px);
+    font-weight: 300;
+    letter-spacing: .025em;
+    line-height: 1.95;
+    text-shadow: 0 0 12px #5caeff2a;
+    opacity: 0;
+    transform: translateY(16px);
+    animation: textRise 1.1s ease 2.25s forwards;
+}
+button {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    margin-top: 34px;
+    padding: 16px 55px;
+    min-width: 205px;
+    border: 1px solid #fff0b5;
+    border-radius: 50px;
+    background: linear-gradient(115deg, #a97522, #ffe9a6 42%, #c18b25 75%, #f5d27b);
+    color: #071426;
+    font-family: 'Outfit', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: .28em;
+    cursor: pointer;
+    box-shadow: 0 0 18px #d6ad54aa, 0 0 38px #ffc34b55;
+    opacity: 0;
+    transform: translateY(12px);
+    animation: textRise .9s ease 2.8s forwards, buttonPulse 3s ease-in-out 3.8s infinite;
+    transition: transform .35s ease, box-shadow .35s ease;
+}
+button::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: -80%;
+    left: -45%;
+    width: 35%;
+    height: 260%;
+    transform: rotate(25deg);
+    background: #ffffff99;
+    filter: blur(9px);
+    transition: left .65s ease;
+}
+button:hover {
+    transform: translateY(-3px) scale(1.045);
+    box-shadow: 0 0 25px #ffe09a, 0 0 55px #d6ad54bb, 0 0 70px #39baff55;
+}
+button:hover::before { left: 125%; }
+button:focus-visible { outline: 3px solid #55caff; outline-offset: 5px; }
+.footer {
+    color: #9fc5e9;
+    font-size: 12px;
+    margin-top: 35px;
+    letter-spacing: .36em;
+    font-weight: 600;
+    opacity: 0;
+    animation: textRise .9s ease 3.1s forwards;
+}
+
+/* Button transition into the next page */
+body.leaving .container {
+    animation: panelExit .75s cubic-bezier(.7,0,.2,1) forwards;
+}
+body.leaving .portal {
+    animation: portalExpand .85s ease-in forwards;
+}
+body.leaving .light-beams { animation: beamFlash .8s ease-in forwards; }
+
+@keyframes auroraRotate { to { transform: rotate(360deg); } }
+@keyframes breathe { 0%,100% { transform: scale(.9); opacity: .5; } 50% { transform: scale(1.12); opacity: 1; } }
+@keyframes beamSweep {
+    0%, 15% { transform: translateX(-55%) rotate(-8deg); opacity: 0; }
+    35% { opacity: .65; }
+    70%, 100% { transform: translateX(55%) rotate(-8deg); opacity: 0; }
+}
+@keyframes portalAppear { to { opacity: .85; transform: translate(-50%, -50%) scale(1); } }
+@keyframes portalPulse { 0%,100% { transform: scale(.94); opacity: .7; } 50% { transform: scale(1.07); opacity: 1; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes spinBack { to { transform: rotate(-360deg); } }
+@keyframes twinkle { 0%,100% { opacity: 0; transform: scale(.3); } 45% { opacity: .95; transform: scale(1.25); } }
+@keyframes panelReveal { to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes panelGlow {
+    from { box-shadow: 0 24px 90px #0009, 0 0 18px #d6ad5433, 0 0 45px #168dff22, inset 0 0 35px #e7bd4b0b; }
+    to { box-shadow: 0 24px 90px #0009, 0 0 30px #f4d27a66, 0 0 68px #168dff44, inset 0 0 42px #e7bd4b12; }
+}
+@keyframes titleReveal { to { opacity: 1; transform: scale(1); } }
+@keyframes titleShine { to { background-position: 260% center; } }
+@keyframes dividerOpen { to { transform: scaleX(1); } }
+@keyframes textRise { to { opacity: 1; transform: translateY(0); } }
+@keyframes buttonPulse {
+    0%,100% { box-shadow: 0 0 18px #d6ad5488, 0 0 34px #ffc34b33; }
+    50% { box-shadow: 0 0 25px #ffe09aaa, 0 0 48px #d6ad5488; }
+}
+@keyframes panelExit { to { opacity: 0; transform: scale(.88) translateY(-12px); filter: blur(10px); } }
+@keyframes portalExpand { to { opacity: 1; transform: translate(-50%, -50%) scale(1.65); filter: brightness(1.8); } }
+@keyframes beamFlash { to { opacity: 1; transform: translateX(40%) rotate(-8deg); } }
+
+@media (max-width: 600px) {
+    body { padding: 18px 13px; }
+    .container { padding: 40px 23px; border-radius: 23px; }
+    .container::before { inset: 6px; }
+    .description { font-size: 15px; line-height: 1.8; }
+    .small-title { letter-spacing: .28em; }
+    .footer { letter-spacing: .22em; }
+    button { padding: 15px 40px; }
+}
+@media (max-height: 700px) {
+    body { align-items: start; }
+    .container { margin: 16px auto; padding-top: 30px; padding-bottom: 30px; }
+    .description { line-height: 1.7; }
+    button { margin-top: 23px; }
+    .footer { margin-top: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+
+<body>
+<div class="aurora" aria-hidden="true"></div>
+<div class="portal" aria-hidden="true">
+    <div class="portal-core"></div>
+    <div class="portal-ring a"></div>
+    <div class="portal-ring b"></div>
+    <div class="portal-ring c"></div>
+</div>
+<div class="light-beams" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+
+<div class="stars" aria-hidden="true">
+    <i style="--x:9%;--y:18%;--s:4px;--c:#f7d77c;--d:3.4s;--delay:.2s"></i>
+    <i style="--x:87%;--y:15%;--s:3px;--c:#62d5ff;--d:2.8s;--delay:.7s"></i>
+    <i style="--x:18%;--y:77%;--s:3px;--c:#fff2bf;--d:3.1s;--delay:1.1s"></i>
+    <i style="--x:82%;--y:81%;--s:5px;--c:#4bbcff;--d:3.8s;--delay:.4s"></i>
+    <i style="--x:52%;--y:9%;--s:3px;--c:#f7d77c;--d:2.7s;--delay:1.5s"></i>
+    <i style="--x:5%;--y:49%;--s:3px;--c:#6bdcff;--d:3.2s;--delay:.9s"></i>
+    <i style="--x:95%;--y:55%;--s:4px;--c:#ffe7a1;--d:3.6s;--delay:1.3s"></i>
+    <i style="--x:37%;--y:91%;--s:3px;--c:#67caff;--d:2.9s;--delay:.6s"></i>
+</div>
+
+<main class="container">
+    <div class="small-title">Welcome to</div>
+    <h1>Saandeepani Vidya Kendram</h1>
+    <div class="divider"></div>
+
+    <p class="description">
+        A centre dedicated to holistic child development through
+        Abacus, Vedic Mathematics, brain development programs,
+        counselling, and life skills education.
+        We empower learners to achieve academic excellence while
+        building confidence, character, and lifelong success.
+    </p>
+
+    <button type="button" onclick="goNext()">HIT ME</button>
+
+    <div class="footer">LEARN • GROW • EXCEL</div>
+</main>
+
+<script>
+function goNext() {
+    if (document.body.classList.contains("leaving")) return;
+    document.body.classList.add("leaving");
+    window.setTimeout(() => {
+        window.location.href = "home.html";
+    }, 780);
+}
+</script>
+</body>
+</html>
